@@ -126,6 +126,16 @@
 
   #resultsPage { display: none; width: 100%; max-width: 1180px; }
   #resultsPage.show { display: block; }
+  .results-modal-overlay { position: fixed; inset: 0; background: rgba(47,43,39,0.55); display: none; align-items: flex-start; justify-content: center; padding: 30px 16px; z-index: 200; overflow-y: auto; }
+  .results-modal-overlay.show { display: flex; }
+  .results-modal-inner { width: 100%; max-width: 900px; position: relative; }
+  .results-modal-close { position: absolute; top: -6px; right: 0; background: var(--stone-darker); color: var(--sun-light); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; font-weight: 800; cursor: pointer; z-index: 5; }
+  .results-modal-close:hover { background: var(--stone-dark); }
+  .view-icon-btn { flex: 0 0 auto; width: 44px; padding: 0; border-radius: 12px; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); font-size: 1.15rem; cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; }
+  .view-icon-btn:hover { background: var(--sun-light); }
+  .tab-with-view { flex: 1; display: flex; gap: 6px; }
+  .tab-with-view .tab-btn { border-radius: 12px 0 0 12px; }
+  .tab-with-view .view-icon-btn { border-radius: 0 12px 12px 0; border-left: none; }
   .results-hero { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); text-align: center; margin-bottom: 20px; }
   .results-hero .score-circle { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: conic-gradient(var(--correct) calc(var(--pct, 0) * 1%), var(--stone-light) 0); box-shadow: inset 0 0 0 8px var(--stone-lightest); }
   .results-hero .score-circle .pct-num { font-size: 1.8rem; font-weight: 800; color: var(--stone-darker); }
@@ -175,8 +185,14 @@
 </header>
 
 <div class="tab-bar">
-  <button class="tab-btn active" id="tabBtnM1" onclick="switchTab('m1')">Mock-1 (98 Questions)</button>
-  <button class="tab-btn" id="tabBtnM2" onclick="switchTab('m2')">Mock-2 (59 Questions)</button>
+  <div class="tab-with-view">
+    <button class="tab-btn active" id="tabBtnM1" onclick="switchTab('m1')">Mock-1 (98 Questions)</button>
+    <button class="view-icon-btn" title="View Mock-1 summary" onclick="openResultsModal('_m1')">&#128065;&#65039;</button>
+  </div>
+  <div class="tab-with-view">
+    <button class="tab-btn" id="tabBtnM2" onclick="switchTab('m2')">Mock-2 (59 Questions)</button>
+    <button class="view-icon-btn" title="View Mock-2 summary" onclick="openResultsModal('_m2')">&#128065;&#65039;</button>
+  </div>
 </div>
 
 <div class="quiz-tab active" id="tab_m1">
@@ -211,6 +227,9 @@
   </div>
 </div>
 
+<div class="results-modal-overlay" id="resultsModal_m1">
+<div class="results-modal-inner">
+<button class="results-modal-close" onclick="closeResultsModal('_m1')">&#10005;</button>
 <div id="resultsPage_m1">
   <div class="results-hero">
     <div class="score-circle" id="scoreCircle_m1">
@@ -242,6 +261,8 @@
     </div>
     <div id="resultRows_m1"></div>
   </div>
+</div>
+</div>
 </div>
 
 <div class="modal-overlay" id="resetModal_m1">
@@ -299,6 +320,9 @@
   </div>
 </div>
 
+<div class="results-modal-overlay" id="resultsModal_m2">
+<div class="results-modal-inner">
+<button class="results-modal-close" onclick="closeResultsModal('_m2')">&#10005;</button>
 <div id="resultsPage_m2">
   <div class="results-hero">
     <div class="score-circle" id="scoreCircle_m2">
@@ -330,6 +354,8 @@
     </div>
     <div id="resultRows_m2"></div>
   </div>
+</div>
+</div>
 </div>
 
 <div class="modal-overlay" id="resetModal_m2">
@@ -539,11 +565,7 @@ function initQuiz(SUFFIX, QUESTIONS) {
   };
 
   function showQuizView() {
-    $('resultsPage').classList.remove('show');
-    $('progressWrap').style.display = '';
-    $('navGrid').style.display = '';
-    $('card').style.display = '';
-    $('summaryBar').style.display = '';
+    $('resultsModal').classList.remove('show');
   }
 
   function showResultsView() {
@@ -557,10 +579,7 @@ function initQuiz(SUFFIX, QUESTIONS) {
     updateNav();
     updateProgress();
 
-    $('progressWrap').style.display = 'none';
-    $('navGrid').style.display = 'none';
-    $('card').style.display = 'none';
-    $('summaryBar').style.display = 'none';
+    $('resultsModal').classList.add('show');
     $('resultsPage').classList.add('show');
 
     const total = QUESTIONS.length;
@@ -648,8 +667,11 @@ function initQuiz(SUFFIX, QUESTIONS) {
 
   buildNav();
   render();
+
+  return { showResultsView, showQuizView };
 }
 
+const quizInstances = {};
 
 function switchTab(tab) {
   document.getElementById('tab_m1').classList.toggle('active', tab === 'm1');
@@ -658,8 +680,18 @@ function switchTab(tab) {
   document.getElementById('tabBtnM2').classList.toggle('active', tab === 'm2');
 }
 
-initQuiz('_m1', QUESTIONS_M1);
-initQuiz('_m2', QUESTIONS_M2);
+function openResultsModal(suffix) {
+  const inst = quizInstances[suffix];
+  if (inst) inst.showResultsView();
+}
+
+function closeResultsModal(suffix) {
+  const inst = quizInstances[suffix];
+  if (inst) inst.showQuizView();
+}
+
+quizInstances['_m1'] = initQuiz('_m1', QUESTIONS_M1);
+quizInstances['_m2'] = initQuiz('_m2', QUESTIONS_M2);
 </script>
 </body>
 </html>
