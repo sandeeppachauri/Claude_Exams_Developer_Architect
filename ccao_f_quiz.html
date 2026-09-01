@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Associate – Foundations (CCAO-F) Mock Exam &amp; Practice Test | Free 60-Question Quiz with Answers</title>
+<meta name="description" content="Free Claude Certified Associate – Foundations (CCAO-F) mock exam with 60 scenario-based practice questions covering Prompting &amp; Task Execution, Output Evaluation &amp; Validation, Product &amp; Model Selection, Workflow Integration &amp; Solution Design, Configuration &amp; Knowledge Management, Governance/Risk/Responsible Use, and Troubleshooting &amp; Optimization, with instant feedback, detailed answer explanations, and a final score report.">
+<meta name="keywords" content="Claude Certified Associate, Claude Certified Associate – Foundations, Claude Certified Associate Foundations, CCAO-F, CCAO-F exam, CCAO-F practice test, Claude Certified Associate exam, Claude Certified Associate practice test, Claude Certified Associate mock exam, Anthropic certification, Claude AI certification, Claude prompting exam questions, Claude output evaluation prep, Claude certification study guide, Claude productivity practice questions, generative AI certification, responsible AI use exam, Anthropic Claude quiz, Claude associate certification answers">
+<meta name="author" content="Sandeep Pachauri">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/ccao_f_quiz.html">
+
+<!-- Open Graph / Facebook / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/ccao_f_quiz.html">
+<meta property="og:title" content="Claude Certified Associate – Foundations (CCAO-F) Mock Exam & Practice Test (Free, 60 Questions)">
+<meta property="og:description" content="Free practice test for the Claude Certified Associate – Foundations (CCAO-F) certification: 60 scenario-based questions, instant feedback, detailed explanations, and a final score report.">
+<meta property="og:site_name" content="Claude Certified Associate Foundations">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Certified Associate – Foundations (CCAO-F) Mock Exam & Practice Test (Free, 60 Questions)">
+<meta name="twitter:description" content="Free practice test for the Claude Certified Associate – Foundations (CCAO-F) certification: 60 scenario-based questions, instant feedback, detailed explanations, and a final score report.">
+
+<!-- Structured Data: Quiz / Learning Resource -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Claude Certified Associate – Foundations (CCAO-F) Mock Exam & Practice Test",
+  "description": "A free 60-question mock exam covering prompting and task execution, output evaluation and validation, product and model selection, workflow integration and solution design, configuration and knowledge management, governance/risk/responsible use, and troubleshooting and optimization, based on the Claude Certified Associate – Foundations (CCAO-F) certification.",
+  "educationalLevel": "Professional certification",
+  "about": {
+    "@type": "Thing",
+    "name": "Claude Certified Associate – Foundations (CCAO-F) Certification"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Sandeep Pachauri"
+  },
+  "url": "https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/ccao_f_quiz.html",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "numberOfQuestions": 60
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Claude Exams Developer Architect",
+      "item": "https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Claude Certified Associate – Foundations (CCAO-F) Mock Exam",
+      "item": "https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/ccao_f_quiz.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --sun: #da7756;
+    --sun-bright: #e8916f;
+    --sun-light: #f3ded3;
+    --stone: #6b6259;
+    --stone-dark: #3d3929;
+    --stone-darker: #262420;
+    --stone-light: #e8e2d5;
+    --stone-lightest: #faf8f4;
+    --correct: #4d7c4a;
+    --correct-bg: #dcecd8;
+    --wrong: #b3452f;
+    --wrong-bg: #f6ded7;
+    --shadow: 0 8px 24px rgba(38,36,32,0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, var(--sun-light) 0%, #fbeee6 35%, var(--stone-light) 70%, var(--stone-lightest) 100%);
+    min-height: 100vh;
+    color: var(--stone-darker);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 60px;
+  }
+  header { width: 100%; max-width: 900px; text-align: center; margin-bottom: 20px; }
+  header h1 { color: var(--stone-darker); font-size: 1.8rem; margin: 0 0 4px; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(255,255,255,0.3); }
+  header p { margin: 0; color: var(--stone-dark); font-weight: 600; }
+  .progress-wrap { width: 100%; max-width: 900px; margin-bottom: 18px; }
+  .progress-bar { background: rgba(47,43,39,0.15); border-radius: 20px; height: 10px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--stone-dark), var(--sun-bright)); transition: width 0.3s ease; }
+  .nav-grid { display: none !important; }
+  .nav-btn { aspect-ratio: 1; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); border-radius: 8px; font-weight: 700; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
+  .nav-btn:hover { background: var(--sun-light); }
+  .nav-btn.active { background: var(--sun-bright); border-color: var(--stone-darker); box-shadow: 0 0 0 2px var(--sun-bright); }
+  .nav-btn.answered { background: var(--stone-light); border-color: var(--stone-dark); }
+  .nav-btn.correct-mark { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .nav-btn.wrong-mark { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+  .card { width: 100%; max-width: 900px; background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); }
+  .q-label { display: inline-block; background: var(--stone-darker); color: var(--sun-light); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px; }
+  .q-text { font-size: 1.15rem; line-height: 1.5; margin-bottom: 24px; color: var(--stone-darker); font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .option { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid var(--stone-light); border-radius: 12px; background: #fffdf9; cursor: pointer; transition: all 0.15s ease; line-height: 1.4; }
+  .option:hover { border-color: var(--sun); background: var(--sun-light); }
+  .option.selected { border-color: var(--sun-bright); background: var(--sun-light); box-shadow: 0 0 0 2px var(--sun-bright); }
+  .option .letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--stone); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+  .option.selected .letter { background: var(--stone-darker); }
+  .option.locked { cursor: default; }
+  .option.locked:hover { border-color: var(--stone-light); background: #fffdf9; }
+  .option.correct-answer { border-color: var(--correct); background: var(--correct-bg); }
+  .option.correct-answer .letter { background: var(--correct); }
+  .option.wrong-answer { border-color: var(--wrong); background: var(--wrong-bg); }
+  .option.wrong-answer .letter { background: var(--wrong); }
+  .btn-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  button.action { background: var(--stone-darker); color: var(--sun-light); border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.1s ease, background 0.2s ease; }
+  button.action:hover { background: var(--stone-dark); transform: translateY(-1px); }
+  button.action:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  button.submit-btn { background: var(--sun-bright); color: var(--stone-darker); }
+  button.submit-btn:hover { background: var(--sun); }
+  .feedback { margin-top: 20px; padding: 18px; border-radius: 12px; font-size: 0.98rem; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--correct-bg); border: 2px solid var(--correct); color: var(--stone-darker); }
+  .feedback.wrong { background: var(--wrong-bg); border: 2px solid var(--wrong); color: var(--stone-darker); }
+  .feedback .verdict { font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .feedback.correct .verdict { color: var(--correct); }
+  .feedback.wrong .verdict { color: var(--wrong); }
+  .summary-bar { width: 100%; max-width: 900px; background: var(--stone-lightest); border-radius: 14px; padding: 14px 20px; margin-top: 18px; box-shadow: var(--shadow); display: flex; justify-content: space-around; font-weight: 700; color: var(--stone-darker); flex-wrap: wrap; gap: 10px; }
+  .summary-bar .stat { text-align: center; }
+  .summary-bar .stat .num { font-size: 1.4rem; display: block; }
+  .summary-bar .correct-num { color: var(--correct); }
+  .summary-bar .wrong-num { color: var(--wrong); }
+
+  .top-actions { width: 100%; max-width: 900px; display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
+  button.reset-btn { background: var(--wrong); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  button.reset-btn:hover { background: #93321f; transform: translateY(-1px); }
+  button.finish-btn { background: var(--correct); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  button.finish-btn:hover { background: #3d6339; transform: translateY(-1px); }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(47,43,39,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal-overlay.show { display: flex; }
+  .modal-box { background: var(--stone-lightest); border-radius: 16px; padding: 28px; max-width: 420px; width: 100%; box-shadow: var(--shadow); text-align: center; }
+  .modal-box h3 { margin-top: 0; color: var(--stone-darker); }
+  .modal-box p { color: var(--stone-dark); line-height: 1.5; }
+  .modal-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+  .modal-actions button { padding: 10px 22px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; }
+  .modal-actions .confirm-btn { background: var(--wrong); color: #fff; }
+  .modal-actions .cancel-btn { background: var(--stone-light); color: var(--stone-darker); }
+
+  #resultsPage { display: none; width: 100%; max-width: 900px; }
+  #resultsPage.show { display: block; }
+  .results-hero { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); text-align: center; margin-bottom: 20px; }
+  .results-hero .score-circle { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: conic-gradient(var(--correct) calc(var(--pct, 0) * 1%), var(--stone-light) 0); box-shadow: inset 0 0 0 8px var(--stone-lightest); }
+  .results-hero .score-circle .pct-num { font-size: 1.8rem; font-weight: 800; color: var(--stone-darker); }
+  .results-hero .score-circle .pct-label { font-size: 0.75rem; color: var(--stone-dark); font-weight: 700; }
+  .results-hero h2 { margin: 8px 0 4px; color: var(--stone-darker); }
+  .results-hero .status-line { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+  .results-hero .status-line.pass { color: var(--correct); }
+  .results-hero .status-line.fail { color: var(--wrong); }
+  .results-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 20px; }
+  .results-stats-grid .rs-item { background: rgba(255,255,255,0.5); border-radius: 12px; padding: 14px; }
+  .results-stats-grid .rs-item .rs-num { font-size: 1.5rem; font-weight: 800; display: block; }
+  .results-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .results-detail { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 24px; border: 1px solid var(--stone-light); }
+  .results-detail h3 { margin-top: 0; color: var(--stone-darker); }
+  .result-row { border: 2px solid var(--stone-light); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fffdf9; }
+  .result-row.is-correct { border-color: var(--correct); background: var(--correct-bg); }
+  .result-row.is-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .result-row.is-unanswered { border-color: var(--stone); background: #fff; }
+  .result-row .rr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .result-row .rr-num { font-weight: 800; color: var(--stone-darker); }
+  .result-row .rr-badge { font-weight: 800; font-size: 0.8rem; padding: 3px 12px; border-radius: 20px; }
+  .result-row.is-correct .rr-badge { background: var(--correct); color: #fff; }
+  .result-row.is-wrong .rr-badge { background: var(--wrong); color: #fff; }
+  .result-row.is-unanswered .rr-badge { background: var(--stone); color: #fff; }
+  .result-row .rr-q { font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+  .result-row .rr-ans { font-size: 0.92rem; margin-bottom: 4px; }
+  .result-row .rr-reason { font-size: 0.9rem; margin-top: 8px; color: var(--stone-dark); }
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-row button { border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .filter-row button.active { background: var(--stone-darker); color: var(--sun-light); }
+
+  @media (max-width: 600px) { .card { padding: 20px; } header h1 { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>&#127775; Claude Certified Associate &ndash; Foundations (CCAO-F) Mock Exam &amp; Practice Test</h1>
+  <p>Free practice test for the Claude Certified Associate &ndash; Foundations (CCAO-F) certification &middot; 60 scenario-based questions &middot; Choose an answer and submit to see if you're correct, with a detailed explanation</p>
+  <p style="font-size:0.85rem; font-weight:400; max-width:700px; margin:10px auto 0;">This free mock exam helps you prepare for the Claude Certified Associate &ndash; Foundations (CCAO-F) exam by Anthropic, covering Prompting &amp; Task Execution, Output Evaluation &amp; Validation, Product &amp; Model Selection, Workflow Integration &amp; Solution Design, Configuration &amp; Knowledge Management, Governance/Risk/Responsible Use, and Troubleshooting &amp; Optimization &mdash; with instant feedback, answer explanations, and a final score report.</p>
+</header>
+
+<div class="top-actions">
+  <button class="finish-btn" id="finishBtn">&#127942; Finish &amp; See Summary</button>
+  <button class="reset-btn" id="resetBtn">&#8635; Reset / Restart</button>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="nav-grid" id="navGrid"></div>
+
+<div class="card" id="card">
+  <span class="q-label" id="qLabel">Question 1 of 60</span>
+  <div class="q-text" id="qText"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="btn-row">
+    <button class="action" id="prevBtn">&larr; Previous</button>
+    <button class="action submit-btn" id="submitBtn">Submit Answer</button>
+    <button class="action" id="nextBtn">Next &rarr;</button>
+  </div>
+</div>
+
+<div class="summary-bar" id="summaryBar">
+  <div class="stat"><span class="num" id="answeredCount">0</span>Answered</div>
+  <div class="stat"><span class="num correct-num" id="correctCount">0</span>Correct</div>
+  <div class="stat"><span class="num wrong-num" id="wrongCount">0</span>Incorrect</div>
+</div>
+
+<div id="resultsPage">
+  <div class="results-hero">
+    <div class="score-circle" id="scoreCircle">
+      <span class="pct-num" id="scorePctNum">0%</span>
+      <span class="pct-label">SCORE</span>
+    </div>
+    <div class="status-line" id="statusLine">&nbsp;</div>
+    <h2>Exam Summary</h2>
+    <div class="results-stats-grid">
+      <div class="rs-item"><span class="rs-num" id="rsTotal">0</span>Total Questions</div>
+      <div class="rs-item"><span class="rs-num" id="rsAnswered">0</span>Answered</div>
+      <div class="rs-item"><span class="rs-num" style="color:var(--correct)" id="rsCorrect">0</span>Correct</div>
+      <div class="rs-item"><span class="rs-num" style="color:var(--wrong)" id="rsWrong">0</span>Incorrect</div>
+      <div class="rs-item"><span class="rs-num" id="rsUnanswered">0</span>Unanswered</div>
+    </div>
+    <div class="results-actions">
+      <button class="action" id="reviewBtn">&#128269; Review Answers Below</button>
+      <button class="action reset-btn" id="resetFromResultsBtn">&#8635; Reset / Restart</button>
+    </div>
+  </div>
+
+  <div class="results-detail" id="reviewSection">
+    <h3>Detailed Results</h3>
+    <div class="filter-row">
+      <button class="active" data-filter="all">All (<span id="cntAll">0</span>)</button>
+      <button data-filter="correct">Correct (<span id="cntCorrect">0</span>)</button>
+      <button data-filter="wrong">Incorrect (<span id="cntWrong">0</span>)</button>
+      <button data-filter="unanswered">Unanswered (<span id="cntUnanswered">0</span>)</button>
+    </div>
+    <div id="resultRows"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <h3>Reset the exam?</h3>
+    <p>This will clear all your selected answers and submitted results, and start over from Question 1. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="cancelResetBtn">Cancel</button>
+      <button class="confirm-btn" id="confirmResetBtn">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="finishModal">
+  <div class="modal-box">
+    <h3>Finish the exam?</h3>
+    <p id="finishModalText">You're about to see your final summary. You can still come back and review individual questions afterward.</p>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="cancelFinishBtn">Keep Going</button>
+      <button class="confirm-btn" style="background:var(--correct)" id="confirmFinishBtn">Yes, Finish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"number": 1, "domain": "Prompting & Task Execution", "question": "You need Claude to summarize a 40-page vendor contract into a one-page brief for a non-technical stakeholder. Which approach is most likely to produce a reliably useful summary on the first attempt?", "options": {"A": "Paste the contract with no instructions and ask Claude to \"summarize it.\"", "B": "Ask Claude to summarize the contract in the shortest possible response regardless of content.", "C": "Give Claude the audience, desired length, and the specific sections or risks the stakeholder cares about, then ask for the summary.", "D": "Split the contract into single sentences and ask Claude to shorten each one independently."}, "correct": "C", "reason": "Providing audience, length, and focus areas gives Claude the success criteria it needs to prioritize the right content, producing a more useful first draft than a vague or overly fragmented request."}, {"number": 2, "domain": "Prompting & Task Execution", "question": "A first attempt at a prompt produces a response that is accurate but far too long for a status update. What is the most effective next step?", "options": {"A": "Discard the entire conversation and start over with a completely different topic.", "B": "Assume the task is not possible and abandon it.", "C": "Manually delete sentences from the output without changing the prompt.", "D": "Iterate on the same prompt by explicitly adding a length constraint and re-running it."}, "correct": "D", "reason": "Iterating on the prompt by adding explicit constraints (like length) is the standard way to refine output; it treats the first draft as useful feedback rather than a failure."}, {"number": 3, "domain": "Prompting & Task Execution", "question": "You want Claude to draft five variations of a marketing tagline, each targeting a different customer segment. What is the best way to structure this request?", "options": {"A": "Ask for one tagline and reuse it for every segment.", "B": "Ask Claude to guess which segments might exist without providing any information.", "C": "List each segment explicitly and ask for one tagline per segment, describing what matters to each.", "D": "Request all five taglines with no segment labels and sort them yourself afterward."}, "correct": "C", "reason": "Naming each segment and its priorities gives Claude the context to tailor each tagline, decomposing the task into clear, checkable subtasks."}, {"number": 4, "domain": "Prompting & Task Execution", "question": "You are asking Claude to help plan a multi-step client onboarding process with several dependencies between steps. Which prompting strategy best fits this task?", "options": {"A": "Ask Claude to output only the final step, since intermediate steps are not important.", "B": "Avoid describing the goal and let Claude infer the entire plan from a single keyword.", "C": "Ask several unrelated questions at once with no shared context.", "D": "Ask Claude to break the process into ordered steps, noting dependencies and decision points along the way."}, "correct": "D", "reason": "Complex, multi-step tasks benefit from explicit decomposition; asking for ordered steps and dependencies produces a plan that is easier to verify and execute."}, {"number": 5, "domain": "Prompting & Task Execution", "question": "A prompt that worked well for summarizing sales call notes performs poorly when reused unmodified for summarizing legal depositions. What is the most appropriate response?", "options": {"A": "Adapt the prompt's instructions and context to fit the new task's format, terminology, and risk considerations.", "B": "Conclude that Claude cannot summarize any legal content.", "C": "Keep using the same prompt and accept lower-quality output as unavoidable.", "D": "Replace the task entirely with something unrelated to legal content."}, "correct": "A", "reason": "Different task types often require adapting instructions, terminology, and constraints; reusing a prompt verbatim across dissimilar tasks does not account for their different requirements."}, {"number": 6, "domain": "Prompting & Task Execution", "question": "You want Claude to write an email that must include a specific greeting, a summary paragraph, and a call to action in that order. What is the most reliable way to prompt for this?", "options": {"A": "Describe the three required parts and their order explicitly in the prompt.", "B": "Ask for \"a professional email\" with no further detail and hope the structure matches.", "C": "Provide the call to action only, omitting the greeting and summary requirements.", "D": "Ask Claude to write ten different emails and pick the one that happens to match."}, "correct": "A", "reason": "Explicitly stating the required structure and order gives Claude clear success criteria, which is more reliable than vague requests or trial-and-error."}, {"number": 7, "domain": "Prompting & Task Execution", "question": "When adapting a prompt that previously failed to produce the needed output, which change is generally most productive first?", "options": {"A": "Add unrelated instructions that have nothing to do with the failure.", "B": "Switch to a completely unrelated task to avoid the issue.", "C": "Repeat the exact same prompt multiple times without changes.", "D": "Identify what specifically was missing or wrong in the output, then adjust the instructions or context to address that gap."}, "correct": "D", "reason": "Effective iteration starts with diagnosing the specific gap between the actual and desired output, then making a targeted adjustment to close that gap."}, {"number": 8, "domain": "Prompting & Task Execution", "question": "You are asking Claude to translate a technical support article into plain language for customers with no technical background. Which instruction most improves task success?", "options": {"A": "Tell Claude to keep all technical jargon unchanged to preserve accuracy.", "B": "Give no audience information and let Claude decide the reading level itself.", "C": "Tell Claude the target reading level, ask it to avoid jargon, and to explain any necessary technical terms simply.", "D": "Ask for a translation into a different spoken language instead of plain language."}, "correct": "C", "reason": "Specifying the target audience's reading level and how to handle technical terms directly targets the stated goal of a plain-language rewrite for non-technical readers."}, {"number": 9, "domain": "Output Evaluation & Validation", "question": "Claude provides a statistic in its response that you cannot recall seeing in the source material you provided. What is the most appropriate action?", "options": {"A": "Assume the statistic is accurate because Claude generated it.", "B": "Verify the statistic against the original source or another reliable reference before using it.", "C": "Remove the statistic and replace it with your own guess without checking either.", "D": "Use the statistic as-is since checking would take too long."}, "correct": "B", "reason": "Any claim that cannot be traced back to a provided source should be verified before use, since language models can produce plausible-sounding but unsupported or incorrect details."}, {"number": 10, "domain": "Output Evaluation & Validation", "question": "You ask Claude to compare two vendor proposals and it states a confident conclusion about which is cheaper overall. What should you check before relying on that conclusion?", "options": {"A": "Nothing; a confident tone is sufficient evidence of accuracy.", "B": "Whether the response uses more words for one vendor than the other.", "C": "Only the formatting of the response, not its substance.", "D": "Whether Claude's calculation actually used the correct figures from both proposals and whether the comparison basis (e.g., time period, currency) is consistent."}, "correct": "D", "reason": "Confidence in tone does not guarantee correctness; verifying that the underlying figures and comparison basis are accurate and consistent is necessary before relying on a calculated conclusion."}, {"number": 11, "domain": "Output Evaluation & Validation", "question": "Which of the following is the strongest signal that a Claude response may need human review before being used in a customer-facing communication?", "options": {"A": "The response is longer than expected.", "B": "The response includes specific factual claims, numbers, or promises that have real-world consequences if wrong.", "C": "The response uses a friendly tone.", "D": "The response was generated quickly."}, "correct": "B", "reason": "Specific factual claims, figures, or commitments carry real consequences if incorrect, making them a strong trigger for human review regardless of response length, tone, or speed."}, {"number": 12, "domain": "Output Evaluation & Validation", "question": "You notice that Claude's summary of a research paper describes a conclusion that seems stronger than what the paper's abstract actually states. What is this an example of, and what should you do?", "options": {"A": "This may be a hallucination or overstatement; check the summary against the original abstract and body text before use.", "B": "This is expected behavior; use the summary as written.", "C": "This means the research paper itself is wrong.", "D": "This means Claude cannot summarize academic papers at all."}, "correct": "A", "reason": "A summary that overstates a source's claims is a sign of possible hallucination or drift from the source; the appropriate response is to verify against the original text rather than accept or over-generalize."}, {"number": 13, "domain": "Output Evaluation & Validation", "question": "When evaluating a Claude-generated analysis for internal decision-making, which practice best helps you detect bias in the response?", "options": {"A": "Only ask Claude to analyze topics where you already know the answer.", "B": "Assume the analysis is neutral because it was generated by a model rather than a person.", "C": "Ignore bias entirely, since it does not apply to AI-generated text.", "D": "Consider whether the framing of your prompt or the input data could have skewed the analysis, and cross-check the conclusion against an independent source or perspective."}, "correct": "D", "reason": "Bias can enter through prompt framing or unrepresentative input data; checking framing and cross-referencing an independent source helps surface potential skew that a single read-through would miss."}, {"number": 14, "domain": "Output Evaluation & Validation", "question": "You ask Claude to output data in a table format for a report, but the resulting table has inconsistent column widths and one row missing a value. What is the best next step?", "options": {"A": "Publish the report as-is since the content is more important than formatting.", "B": "Point out the specific formatting and missing-value issues to Claude and ask for a corrected table, or fix the row and reformat it yourself.", "C": "Delete the entire table and omit the data from the report.", "D": "Assume the missing value does not matter and leave a blank cell."}, "correct": "B", "reason": "Refining the output by identifying specific defects (missing value, inconsistent formatting) and asking for a targeted correction, or fixing it directly, addresses the actual gap rather than ignoring or discarding useful content."}, {"number": 15, "domain": "Output Evaluation & Validation", "question": "A colleague asks you to \"just trust\" Claude's output for a client-facing financial estimate without review, since it \"is usually right.\" What is the most appropriate response?", "options": {"A": "Agree, since past accuracy guarantees future accuracy.", "B": "Refuse to use Claude for any future task regardless of stakes.", "C": "Explain that financial estimates with real client impact should be checked against verified inputs before being shared externally.", "D": "Ask Claude to confirm its own accuracy and treat that confirmation as sufficient."}, "correct": "C", "reason": "Output with direct external and financial consequences should be validated against verified inputs; a model's self-reported confidence is not a substitute for independent verification."}, {"number": 16, "domain": "Output Evaluation & Validation", "question": "Claude's response to a request for a competitor analysis includes a claim about a competitor's pricing that you know changed recently. What does this most likely indicate?", "options": {"A": "Claude has real-time access to the competitor's current pricing page.", "B": "The information may be outdated or based on older training data, and should be verified against a current source.", "C": "The claim must be false because Claude is never accurate about pricing.", "D": "The claim should be repeated as fact in your analysis without changes."}, "correct": "B", "reason": "Model responses can reflect information current only up to a point in time or drawn from imperfect sources; recognizing potential staleness and verifying against a current source is the appropriate response."}, {"number": 17, "domain": "Output Evaluation & Validation", "question": "Which approach best helps you judge whether a Claude-generated recommendation is well-reasoned rather than superficially plausible?", "options": {"A": "Check whether the recommendation is phrased confidently.", "B": "Judge the recommendation only by how quickly it was produced.", "C": "Accept the recommendation without examining its reasoning, since Claude explains itself by default.", "D": "Ask Claude (or examine the response) for the specific reasoning and evidence behind the recommendation, then assess whether that reasoning holds up against what you know."}, "correct": "D", "reason": "Assessing the underlying reasoning and evidence, rather than surface confidence or speed, is the substantive way to distinguish a well-supported recommendation from one that merely sounds convincing."}, {"number": 18, "domain": "Output Evaluation & Validation", "question": "You ask Claude two slightly different versions of the same factual question and get two different answers. What should this prompt you to do?", "options": {"A": "Average the two answers together.", "B": "Investigate further using an independent, reliable source to determine the correct answer before proceeding.", "C": "Always trust the second answer since it came later.", "D": "Assume the question has no correct answer."}, "correct": "B", "reason": "Inconsistent answers to the same underlying question are a signal of uncertainty or potential inaccuracy; the appropriate response is independent verification rather than guessing or defaulting to recency."}, {"number": 19, "domain": "Output Evaluation & Validation", "question": "A Claude-generated summary of customer feedback claims that \"most customers\" reported a specific issue, but the underlying dataset only had 12 responses. What is the concern here?", "options": {"A": "There is no concern; \"most\" is always an acceptable way to describe survey results.", "B": "The concern is only about formatting, not about the substance of the claim.", "C": "The claim may overstate the certainty or generalizability of a very small sample, and should be reworded or checked against the raw data.", "D": "Twelve responses is always a statistically significant sample regardless of context."}, "correct": "C", "reason": "Generalizing broadly from a very small sample can overstate confidence; recognizing this limitation and adjusting the language or checking the raw data avoids misleading conclusions."}, {"number": 20, "domain": "Output Evaluation & Validation", "question": "Before sharing a Claude-drafted public statement about a company policy change, what is the most important validation step?", "options": {"A": "Confirm that every factual and policy detail in the statement matches the actual, current policy and has been reviewed by someone with authority to confirm it.", "B": "Confirm the statement is grammatically correct only.", "C": "Confirm the statement is under a certain word count.", "D": "Confirm the statement uses positive language throughout."}, "correct": "A", "reason": "Public statements about policy carry reputational and compliance risk if factually wrong; verifying accuracy against the actual current policy with an authoritative reviewer is the critical validation step, beyond style or length."}, {"number": 21, "domain": "Output Evaluation & Validation", "question": "You are reviewing a Claude-generated risk assessment and notice it does not mention a risk category your team always considers. What is the best interpretation and action?", "options": {"A": "Assume the omitted risk category does not apply and move on.", "B": "Recognize that the model may not know your team's specific conventions, and explicitly ask it to also address that risk category, or add it yourself.", "C": "Discard the entire assessment as unusable.", "D": "Assume Claude intentionally excluded the category because it is unimportant."}, "correct": "B", "reason": "A model generating a general risk assessment may not know a team's specific conventions unless told; explicitly prompting for the missing category (or adding it manually) closes the gap without discarding otherwise useful work."}, {"number": 22, "domain": "Product & Model Selection", "question": "You need Claude to help you brainstorm creative names for a new product feature in a single, quick back-and-forth chat. Which Claude experience best fits this need?", "options": {"A": "A long-running Project configured with extensive persistent knowledge sources for a different, ongoing initiative.", "B": "An automated batch process with no interactive back-and-forth.", "C": "A standard chat conversation, since the task is a short, exploratory exchange without a need for persistent shared context.", "D": "A configuration requiring API-level custom tool integration."}, "correct": "C", "reason": "A short, exploratory brainstorming task does not need persistent project context or complex configuration; a standard chat conversation is the simplest fit."}, {"number": 23, "domain": "Product & Model Selection", "question": "Your team repeatedly asks Claude questions that require reference to the same set of internal style guides and glossaries. What is the most suitable way to support this recurring need?", "options": {"A": "Re-paste the style guides and glossaries into every single new chat conversation.", "B": "Avoid using Claude for any task involving the style guides.", "C": "Ask team members to memorize the style guides instead of using Claude.", "D": "Set up a Project with those documents as persistent knowledge sources so they are available across related conversations."}, "correct": "D", "reason": "Recurring reference material used across multiple related conversations is exactly what persistent Project knowledge sources are designed for, avoiding repetitive re-pasting."}, {"number": 24, "domain": "Product & Model Selection", "question": "A task requires Claude to synthesize information from many recent, external sources that are not already available to you. Which capability is most relevant to consider?", "options": {"A": "A capability that only summarizes documents you upload, with no external lookup.", "B": "A capability focused solely on formatting existing text.", "C": "A capability that allows Claude to research and gather information from external sources as part of the task.", "D": "A capability limited to translating text between languages."}, "correct": "C", "reason": "When the task depends on gathering current external information not already provided, a research-oriented capability is the relevant fit compared to formatting, upload-only summarization, or translation tools."}, {"number": 25, "domain": "Product & Model Selection", "question": "You are choosing between a lighter-weight, faster Claude model and a more capable, slower model for a high-volume, simple classification task. What is the most important consideration?", "options": {"A": "Always choose the most capable model regardless of task complexity or volume.", "B": "Match the model to the task: a faster, lighter model is often sufficient and more efficient for simple, high-volume, well-defined tasks.", "C": "Always choose the fastest model regardless of whether it can reliably perform the task.", "D": "Model selection has no impact on cost or speed for high-volume tasks."}, "correct": "B", "reason": "Selecting a model that matches task complexity balances reliability with speed and cost; simple, well-defined, high-volume tasks often do not require the most capable (and typically slower) model."}, {"number": 26, "domain": "Product & Model Selection", "question": "You need Claude to maintain awareness of a large internal knowledge base across many different conversations with different team members over time. Which feature addresses this need?", "options": {"A": "A Project configured with the knowledge base as a shared, persistent knowledge source accessible to the team.", "B": "Starting a brand-new chat with no shared context each time.", "C": "Asking each team member to manually re-describe the knowledge base every time.", "D": "Disabling context entirely to save time."}, "correct": "A", "reason": "Shared, persistent context needed across many users and conversations over time is the specific use case that Project-level knowledge sources are designed to support."}, {"number": 27, "domain": "Product & Model Selection", "question": "Which factor is most relevant when deciding whether a task is better suited to a standard chat interaction versus a more structured, project-based setup?", "options": {"A": "Whether the task will recur and requires ongoing shared context, versus being a one-off exchange.", "B": "The time of day the task is performed.", "C": "Whether the user prefers a particular font.", "D": "The number of words in the first message only."}, "correct": "A", "reason": "Recurrence and the need for persistent shared context are the key drivers for choosing a project-based setup over a simple one-off chat interaction."}, {"number": 28, "domain": "Product & Model Selection", "question": "A task requires producing a very long, deeply researched report drawing on multiple external sources over an extended session. Which consideration is most relevant to selecting the right tool or mode?", "options": {"A": "Choosing a mode or feature designed for deeper, extended research and synthesis rather than a quick single-turn chat reply.", "B": "Choosing the mode that produces the shortest possible response regardless of the task's needs.", "C": "Selecting a tool at random since all tools perform identically regardless of task type.", "D": "Avoiding any feature that involves multiple steps or extended reasoning."}, "correct": "A", "reason": "A deep, multi-source research task benefits from a mode built for extended synthesis; matching the tool to the depth and duration of the task is the relevant consideration."}, {"number": 29, "domain": "Configuration & Knowledge Management", "question": "You are setting up a new Project in Claude for your team's customer support workflows. What is a best practice when adding knowledge sources?", "options": {"A": "Add every document your organization has ever produced, regardless of relevance.", "B": "Curate the knowledge sources to those directly relevant to the support workflows, keeping them current and organized.", "C": "Add no documents at all, relying solely on general knowledge.", "D": "Add documents once and never review or update them again."}, "correct": "B", "reason": "Curated, relevant, and regularly maintained knowledge sources produce more accurate and useful responses than an unfiltered dump of unrelated documents or a complete absence of context."}, {"number": 30, "domain": "Configuration & Knowledge Management", "question": "Your team's Project has grown to include several outdated policy documents alongside current ones. What risk does this create, and what should you do?", "options": {"A": "Claude may reference outdated information as if it were current; you should remove or clearly label outdated documents and keep the knowledge source current.", "B": "No risk exists; Claude will automatically know which documents are current.", "C": "The risk only affects response speed, not accuracy.", "D": "You should delete the entire Project instead of managing the documents."}, "correct": "A", "reason": "Outdated documents mixed with current ones can lead to the model citing stale information as current; proactively curating and removing or labeling outdated material reduces this risk."}, {"number": 31, "domain": "Configuration & Knowledge Management", "question": "What is the primary purpose of a system instruction (custom instructions) at the Project level?", "options": {"A": "To permanently change the model's underlying training data.", "B": "To delete previous conversation history automatically.", "C": "To set consistent behavioral guidance, tone, or constraints that apply across conversations within that Project.", "D": "To restrict which team members can view the Project name."}, "correct": "C", "reason": "System-level instructions at the Project level are meant to consistently shape behavior, tone, and constraints for every conversation within that Project's scope."}, {"number": 32, "domain": "Configuration & Knowledge Management", "question": "After adding several new reference documents to a Project's knowledge sources, responses still seem to ignore the new information. What is the most likely explanation to check first?", "options": {"A": "The documents may not have been successfully added, properly formatted, or referenced in a way the configuration expects; verify the setup and reference the material explicitly if needed.", "B": "Claude never uses knowledge sources under any circumstances.", "C": "The issue must be a permanent limitation with no possible resolution.", "D": "The documents were added too recently and require a calendar year to take effect."}, "correct": "A", "reason": "When new knowledge sources appear to be ignored, the most productive first step is checking that they were added and formatted correctly, since this is a common and fixable configuration issue."}, {"number": 33, "domain": "Configuration & Knowledge Management", "question": "You maintain a Project used by multiple departments with different needs. What is a sound configuration practice to avoid confusion?", "options": {"A": "Keep all departments' unrelated instructions and documents mixed into a single undifferentiated Project.", "B": "Only allow one department to ever use Claude.", "C": "Remove all instructions so nothing conflicts.", "D": "Consider separating Projects (or clearly organizing sections) by department or use case so instructions and knowledge sources stay relevant to each audience."}, "correct": "D", "reason": "Separating or clearly organizing configuration by department reduces the risk of irrelevant or conflicting instructions and keeps knowledge sources targeted to the right audience."}, {"number": 34, "domain": "Configuration & Knowledge Management", "question": "Which of the following is a good practice for maintaining a Project's configuration over time?", "options": {"A": "Set it up once and never revisit it, regardless of changes in your workflow.", "B": "Delete all system instructions every month to keep things simple.", "C": "Periodically review and update the system instructions and knowledge sources as workflows, policies, or priorities change.", "D": "Avoid ever adding new knowledge sources after initial setup."}, "correct": "C", "reason": "Periodic review and maintenance ensures that instructions and knowledge sources remain aligned with evolving workflows and policies, rather than becoming stale over time."}, {"number": 35, "domain": "Configuration & Knowledge Management", "question": "A knowledge source document contains sensitive internal pricing data. What configuration consideration is most important before adding it to a Project?", "options": {"A": "Whether the Project's access is appropriately restricted to only those who should see that sensitive pricing information.", "B": "Whether the document is formatted as a PDF or a text file.", "C": "Whether the document uses a particular font.", "D": "Whether the document was created recently."}, "correct": "A", "reason": "Sensitive information requires appropriate access controls; confirming that only authorized users can access a Project containing sensitive pricing data is the key configuration consideration."}, {"number": 36, "domain": "Workflow Integration & Solution Design", "question": "You are designing a workflow where Claude drafts customer responses that are then reviewed by a human before sending. What is the primary purpose of the human review step in this design?", "options": {"A": "To catch factual errors, tone issues, or policy violations before customer-facing communication is sent.", "B": "To slow down the workflow without adding value.", "C": "To rewrite every response from scratch regardless of quality.", "D": "To remove the need for any quality expectations on Claude's drafts."}, "correct": "A", "reason": "A human review stage is designed to catch errors or issues in AI-drafted content before it reaches customers, serving as a quality and risk control point in the workflow."}, {"number": 37, "domain": "Workflow Integration & Solution Design", "question": "Before integrating Claude into an existing approval process, what is the most important first step in solution design?", "options": {"A": "Immediately automate the entire process end-to-end without analysis.", "B": "Assume the process cannot be improved and leave it unchanged.", "C": "Skip analysis and let end users figure out the workflow themselves.", "D": "Analyze the current process to understand its inputs, outputs, decision points, and where Claude can add value or risk."}, "correct": "D", "reason": "Sound solution design begins with understanding the existing process — its inputs, outputs, and decision points — to identify where Claude's involvement adds value without introducing unacceptable risk."}, {"number": 38, "domain": "Workflow Integration & Solution Design", "question": "A workflow uses Claude to draft weekly status reports by pulling from several different source documents. What is a key design consideration to keep this workflow reliable over time?", "options": {"A": "Assume the source documents will never change in format or location.", "B": "Avoid documenting the workflow so it stays flexible.", "C": "Define clear, consistent inputs (where source documents come from) and outputs (report format) and review points to catch drift or errors.", "D": "Let each person run the workflow completely differently every week."}, "correct": "C", "reason": "Reliable, repeatable workflows depend on clearly defined inputs, outputs, and review points; without this structure, the process is prone to drift, inconsistency, and undetected errors."}, {"number": 39, "domain": "Workflow Integration & Solution Design", "question": "You want to communicate to non-technical stakeholders how a new Claude-assisted workflow will change their day-to-day process. What is the most effective approach?", "options": {"A": "Explain the change in terms of their existing tasks: what stays the same, what changes, and what new review steps (if any) they are responsible for.", "B": "Send a highly technical document full of implementation details and no context.", "C": "Announce the change with no explanation and let stakeholders discover it themselves.", "D": "Avoid communicating the change at all to prevent questions."}, "correct": "A", "reason": "Effective stakeholder communication frames changes in terms familiar to the audience — their existing tasks and responsibilities — rather than technical implementation details or no explanation at all."}, {"number": 40, "domain": "Workflow Integration & Solution Design", "question": "A proposed workflow would have Claude directly send external communications without any human review. What consideration should most influence whether this is appropriate?", "options": {"A": "How fast the workflow would run without review.", "B": "The potential impact and reversibility of an error in an unreviewed, externally-visible communication.", "C": "Whether the workflow looks impressive in a demo.", "D": "Whether removing review saves a small amount of time."}, "correct": "B", "reason": "When errors in external communications can have significant, hard-to-reverse consequences, the potential impact should be the primary factor in deciding whether human review is necessary before removing it."}, {"number": 41, "domain": "Workflow Integration & Solution Design", "question": "Your organization wants to embed Claude into a recurring monthly reporting process used by multiple teams. Which factor is most important for successful integration?", "options": {"A": "Making sure only one person ever understands how the process works.", "B": "Establishing consistent, documented inputs, review steps, and escalation paths so the process is reliable and repeatable across teams.", "C": "Changing the process completely every month so it never becomes routine.", "D": "Avoiding any documentation so the process remains a black box."}, "correct": "B", "reason": "Repeatable, cross-team processes benefit from clear documentation of inputs, review steps, and escalation paths, which supports consistency and reliability at scale."}, {"number": 42, "domain": "Workflow Integration & Solution Design", "question": "When redesigning a workflow to include Claude for research support, what should determine which parts of the research process Claude handles versus a human?", "options": {"A": "Claude should always handle 100% of the process with no human involvement, regardless of task type.", "B": "A human should always handle every step regardless of how repetitive or low-risk it is.", "C": "The parts of the process where Claude's strengths (e.g., synthesis, drafting) add clear value should be identified, while judgment-heavy or high-stakes decisions retain human ownership.", "D": "The split should be decided randomly without analysis."}, "correct": "C", "reason": "Effective workflow design aligns tasks with the respective strengths of the model and the human, keeping high-stakes judgment calls with people while assigning suitable synthesis or drafting work to Claude."}, {"number": 43, "domain": "Workflow Integration & Solution Design", "question": "A team wants to use Claude to help triage incoming support tickets by category before human agents respond. What should the solution design account for regarding accuracy?", "options": {"A": "Assume triage will always be perfect and skip any process for catching miscategorized tickets.", "B": "Include a mechanism for agents to notice and correct miscategorized tickets, feeding that back into how the workflow is refined.", "C": "Design the workflow so agents can never override the triage category.", "D": "Avoid measuring how often triage is accurate."}, "correct": "B", "reason": "Workflow design should account for imperfect accuracy by including a correction mechanism and a feedback loop, allowing the process to be refined over time rather than assuming perfection."}, {"number": 44, "domain": "Governance, Risk & Responsible Use", "question": "A colleague wants to paste customer personally identifiable information (PII) into a general-purpose chat to get help drafting a response. What is the most appropriate guidance?", "options": {"A": "Encourage them to paste as much PII as helpful, since it improves response quality.", "B": "Tell them PII handling policies do not apply to AI tools.", "C": "Advise them to follow your organization's data handling policy, which may mean removing or anonymizing PII before sharing it, or using an approved, appropriately configured environment.", "D": "Tell them to ignore any policy since the request is urgent."}, "correct": "C", "reason": "Data privacy and handling policies apply to AI tools just as they do elsewhere; the appropriate guidance is to follow organizational policy, which often includes minimizing or anonymizing sensitive data."}, {"number": 45, "domain": "Governance, Risk & Responsible Use", "question": "You are asked to use Claude to help make a final hiring decision about a specific candidate. What is an important responsible-use consideration?", "options": {"A": "Let Claude's output alone determine the hiring decision with no human judgment.", "B": "Treat the task as fully automatable with no policy considerations.", "C": "Avoid any human involvement to save time.", "D": "Recognize that consequential decisions about individuals should retain meaningful human judgment and oversight, using Claude's output as one input rather than the sole determinant."}, "correct": "D", "reason": "High-stakes decisions about individuals, such as hiring, warrant meaningful human oversight; AI output should inform rather than replace human judgment in such consequential contexts."}, {"number": 46, "domain": "Governance, Risk & Responsible Use", "question": "Your organization operates in a regulated industry with specific record-keeping requirements. What should you consider before adopting a new Claude-based workflow?", "options": {"A": "Ignore regulatory requirements since they do not apply to AI-assisted work.", "B": "Confirm the workflow satisfies applicable regulatory and record-keeping requirements, involving compliance stakeholders as needed.", "C": "Assume all regulations are automatically satisfied by using an AI tool.", "D": "Proceed without any review since deadlines are more important than compliance."}, "correct": "B", "reason": "Regulated workflows must comply with applicable requirements regardless of the tools used; involving compliance stakeholders helps confirm the new workflow meets those obligations."}, {"number": 47, "domain": "Governance, Risk & Responsible Use", "question": "Which scenario represents an inappropriate use case for a general-purpose Claude conversation, from a responsible-use perspective?", "options": {"A": "Drafting an internal meeting agenda.", "B": "Making a final, unreviewed medical diagnosis decision for a patient based solely on Claude's output.", "C": "Brainstorming possible blog post topics.", "D": "Summarizing publicly available industry trends."}, "correct": "B", "reason": "Making an unreviewed, final medical decision based solely on model output is a high-stakes use case requiring qualified human clinical judgment and oversight, making it inappropriate as a sole decision-maker."}, {"number": 48, "domain": "Governance, Risk & Responsible Use", "question": "You discover that a workflow using Claude has been generating content that occasionally includes subtly biased language toward a particular group. What is the most responsible immediate action?", "options": {"A": "Ignore the issue since it happens infrequently.", "B": "Continue the workflow unchanged and address it only if someone complains publicly.", "C": "Pause or adjust the workflow, investigate the cause (e.g., prompt framing or source data), and implement a fix along with a review step before continuing broad use.", "D": "Blame the tool entirely and take no corrective action."}, "correct": "C", "reason": "Responsible use requires proactively investigating and addressing identified bias, adjusting the workflow's inputs or design, and adding review, rather than waiting for external complaints or taking no action."}, {"number": 49, "domain": "Governance, Risk & Responsible Use", "question": "What is a key reason organizations maintain AI usage policies covering tools like Claude?", "options": {"A": "To make using AI tools as difficult as possible.", "B": "To prevent any use of AI tools under any circumstances.", "C": "Policies exist only to satisfy paperwork requirements with no practical purpose.", "D": "To set clear expectations for appropriate use, data handling, and accountability so AI is used consistently and responsibly across the organization."}, "correct": "D", "reason": "AI usage policies exist to establish consistent, responsible practices around appropriate use, data handling, and accountability, not to obstruct legitimate use or serve as mere paperwork."}, {"number": 50, "domain": "Governance, Risk & Responsible Use", "question": "A team wants to use Claude to draft content that will be published externally under the company's name without any review process. What risk does this primarily introduce?", "options": {"A": "No meaningful risk, since AI-drafted content is always accurate.", "B": "The workflow introduces no additional risk compared to a fully human-written process with review.", "C": "The only risk is that the content might be too long.", "D": "The risk that factual errors, tone issues, or policy violations reach external audiences unreviewed, potentially causing reputational or compliance harm."}, "correct": "D", "reason": "Publishing unreviewed content externally under an organization's name risks unreviewed errors or policy violations reaching the public, which can cause reputational or compliance harm."}, {"number": 51, "domain": "Governance, Risk & Responsible Use", "question": "Why is it important to maintain accountability for decisions made with the help of Claude, even when the model's suggestions are followed?", "options": {"A": "Accountability does not matter once a tool is involved in a decision.", "B": "Accountability should shift entirely to the AI vendor in every case.", "C": "Humans and organizations remain responsible for decisions and their consequences, so oversight and accountability structures should not be abandoned simply because AI assisted the process.", "D": "Accountability only matters for decisions made without any AI assistance."}, "correct": "C", "reason": "Using an AI tool to assist a decision does not remove human and organizational accountability for the outcome; oversight structures remain necessary regardless of AI involvement."}, {"number": 52, "domain": "Governance, Risk & Responsible Use", "question": "Which practice best supports responsible use when deploying a new Claude-assisted workflow that touches customer data?", "options": {"A": "Involve relevant privacy, security, and compliance stakeholders in reviewing the workflow before broad rollout.", "B": "Skip any privacy or security review to launch faster.", "C": "Assume privacy concerns only apply to workflows that store data permanently.", "D": "Only consider privacy after a data-related incident has already occurred."}, "correct": "A", "reason": "Proactively involving privacy, security, and compliance stakeholders before rollout helps identify and address risks with customer data ahead of time, rather than reactively after an incident."}, {"number": 53, "domain": "Troubleshooting & Optimization", "question": "A previously reliable Claude-assisted workflow suddenly starts producing lower-quality output. What is a good first troubleshooting step?", "options": {"A": "Check whether the inputs, prompt, or knowledge sources have recently changed, and compare current behavior against a known-good baseline example.", "B": "Immediately abandon the workflow permanently.", "C": "Assume nothing has changed and ignore the quality drop.", "D": "Randomly rewrite the entire workflow without investigating the cause."}, "correct": "A", "reason": "Systematic troubleshooting starts by checking what changed (inputs, prompts, knowledge sources) and comparing against a known-good baseline, rather than abandoning or randomly altering the workflow."}, {"number": 54, "domain": "Troubleshooting & Optimization", "question": "Users report that a Claude-assisted drafting workflow takes too long because they have to correct the same type of error every time. What is the most effective optimization?", "options": {"A": "Ask users to keep correcting the same error indefinitely without changing the workflow.", "B": "Remove the workflow entirely rather than investigate the recurring issue.", "C": "Identify the recurring error pattern and adjust the prompt or instructions to prevent it, reducing the need for repeated manual correction.", "D": "Add more unrelated steps to the workflow to distract from the issue."}, "correct": "C", "reason": "Addressing a recurring error at its source, by adjusting the prompt or instructions, is more effective long-term than repeatedly relying on manual correction for the same predictable issue."}, {"number": 55, "domain": "Troubleshooting & Optimization", "question": "A Claude-based response occasionally omits a required disclaimer that should appear in every customer-facing output. What is the best way to diagnose and fix this?", "options": {"A": "Accept the occasional omission since it seems minor.", "B": "Blame the omission on random chance with no further investigation.", "C": "Remove the disclaimer requirement entirely to avoid the inconsistency.", "D": "Review whether the instruction to include the disclaimer is stated clearly and consistently, and consider adding a required check step to catch omissions."}, "correct": "D", "reason": "Diagnosing whether the instruction is clear and consistent, and adding a verification step, directly addresses the root cause of an inconsistently applied requirement rather than accepting or eliminating it."}, {"number": 56, "domain": "Troubleshooting & Optimization", "question": "Feedback from end users indicates that Claude's responses in a given workflow are technically correct but consistently too formal for the intended audience. What is the appropriate optimization?", "options": {"A": "Ignore the feedback since correctness matters more than tone.", "B": "Adjust the prompt or system instructions to specify the desired tone and audience more clearly, then verify the change with a follow-up sample.", "C": "Discontinue the workflow because tone cannot be adjusted.", "D": "Ask users to stop giving feedback about tone."}, "correct": "B", "reason": "Tone-related feedback is addressed by clarifying the desired tone and audience in the prompt or instructions, and then verifying the adjustment worked as intended with a sample check."}, {"number": 57, "domain": "Troubleshooting & Optimization", "question": "A workflow that queries a Project's knowledge sources is returning answers that ignore a recently added key document. Besides confirming the document was added correctly, what else should you check?", "options": {"A": "Whether the document's author has a title within the company.", "B": "Whether the document's file name uses uppercase letters.", "C": "Whether the document was added on a weekday or weekend.", "D": "Whether the document is formatted in a way the system can process and whether it was referenced or indexed as expected."}, "correct": "D", "reason": "Beyond simply confirming a document was added, checking its format and whether it was properly indexed/referenced addresses common technical reasons a knowledge source might be effectively ignored."}, {"number": 58, "domain": "Troubleshooting & Optimization", "question": "Which of the following is the best general practice for improving the efficiency of a recurring Claude-assisted task over time?", "options": {"A": "Never revisit the prompt or workflow once it is first created.", "B": "Periodically review actual outputs against expectations, gather feedback, and refine the prompt, instructions, or knowledge sources accordingly.", "C": "Assume that efficiency cannot be improved for AI-assisted tasks.", "D": "Increase the length of every prompt regardless of whether it helps."}, "correct": "B", "reason": "Continuous improvement of a recurring task comes from periodically reviewing real outputs, collecting feedback, and refining the prompt or supporting configuration based on that feedback."}, {"number": 59, "domain": "Troubleshooting & Optimization", "question": "A recurring reporting task using Claude sometimes produces outputs with inconsistent terminology (e.g., alternating between \"customer\" and \"client\"). What is the most effective fix?", "options": {"A": "Ignore the inconsistency since it does not affect meaning.", "B": "Ask a different person to manually fix every future output indefinitely.", "C": "Rewrite the entire task from scratch unrelated to the terminology issue.", "D": "Add an explicit instruction specifying which term to use consistently, and verify the fix on the next run."}, "correct": "D", "reason": "A clear, targeted instruction specifying the preferred terminology addresses the root cause of inconsistency more efficiently than ignoring it or relying on indefinite manual correction."}, {"number": 60, "domain": "Workflow Integration & Solution Design", "question": "When designing a new Claude-assisted workflow, why is it valuable to pilot it with a small group before rolling it out broadly?", "options": {"A": "A small-scale pilot surfaces issues, edge cases, and needed adjustments in a lower-risk setting before the workflow is used at full scale.", "B": "Piloting has no practical value and only delays adoption.", "C": "Piloting is only useful for workflows that do not involve any real data.", "D": "A pilot should always be skipped in favor of immediate full deployment."}, "correct": "A", "reason": "Piloting with a small group allows issues and edge cases to be identified and addressed in a lower-risk setting, reducing the chance of larger-scale problems during full rollout."}];
+
+let current = 0;
+const userAnswers = {};
+const submitted = {};
+
+function buildNav() {
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn';
+    b.textContent = q.number;
+    b.title = 'Question ' + q.number;
+    b.onclick = () => { current = i; render(); };
+    grid.appendChild(b);
+  });
+}
+
+function updateNav() {
+  const grid = document.getElementById('navGrid');
+  [...grid.children].forEach((b, i) => {
+    b.classList.remove('active','answered','correct-mark','wrong-mark');
+    if (i === current) b.classList.add('active');
+    if (submitted[i]) {
+      const isCorrect = userAnswers[i] === QUESTIONS[i].correct;
+      b.classList.add(isCorrect ? 'correct-mark' : 'wrong-mark');
+    } else if (userAnswers[i]) {
+      b.classList.add('answered');
+    }
+  });
+}
+
+function updateProgress() {
+  const answeredN = Object.keys(submitted).length;
+  document.getElementById('progressFill').style.width = (answeredN / QUESTIONS.length * 100) + '%';
+  document.getElementById('answeredCount').textContent = answeredN;
+  let c = 0, w = 0;
+  Object.keys(submitted).forEach(i => {
+    if (userAnswers[i] === QUESTIONS[i].correct) c++; else w++;
+  });
+  document.getElementById('correctCount').textContent = c;
+  document.getElementById('wrongCount').textContent = w;
+}
+
+function render() {
+  const q = QUESTIONS[current];
+  document.getElementById('qLabel').textContent = 'Question ' + q.number + ' of ' + QUESTIONS.length;
+  document.getElementById('qText').textContent = q.question;
+
+  const optsDiv = document.getElementById('options');
+  optsDiv.innerHTML = '';
+  const isSubmitted = !!submitted[current];
+  const chosen = userAnswers[current];
+
+  ['A','B','C','D'].forEach(letter => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    if (isSubmitted) div.classList.add('locked');
+    if (chosen === letter && !isSubmitted) div.classList.add('selected');
+    if (isSubmitted) {
+      if (letter === q.correct) div.classList.add('correct-answer');
+      else if (letter === chosen) div.classList.add('wrong-answer');
+    }
+    div.innerHTML = '<span class="letter">' + letter + '</span><span>' + q.options[letter] + '</span>';
+    if (!isSubmitted) {
+      div.onclick = () => {
+        userAnswers[current] = letter;
+        render();
+      };
+    }
+    optsDiv.appendChild(div);
+  });
+
+  const fb = document.getElementById('feedback');
+  if (isSubmitted) {
+    const isCorrect = chosen === q.correct;
+    fb.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+    fb.innerHTML = '<div class="verdict">' + (isCorrect ? '&#9728;&#65039; Correct!' : '&#10007; Not quite') + '</div>' +
+      (isCorrect ? '' : '<div>Your answer: <strong>' + chosen + '</strong> &middot; Correct answer: <strong>' + q.correct + '</strong></div>') +
+      '<div style="margin-top:6px;"><strong>Why:</strong> ' + q.reason + '</div>';
+  } else {
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+  }
+
+  document.getElementById('submitBtn').disabled = isSubmitted || !chosen;
+  document.getElementById('submitBtn').style.display = isSubmitted ? 'none' : 'inline-block';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === QUESTIONS.length - 1;
+
+  updateNav();
+  updateProgress();
+}
+
+document.getElementById('submitBtn').onclick = () => {
+  if (!userAnswers[current]) return;
+  submitted[current] = true;
+  render();
+};
+document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; render(); } };
+document.getElementById('nextBtn').onclick = () => { if (current < QUESTIONS.length - 1) { current++; render(); } };
+
+/* ---------- Reset ---------- */
+const resetModal = document.getElementById('resetModal');
+function openResetModal() { resetModal.classList.add('show'); }
+function closeResetModal() { resetModal.classList.remove('show'); }
+document.getElementById('resetBtn').onclick = openResetModal;
+document.getElementById('cancelResetBtn').onclick = closeResetModal;
+document.getElementById('confirmResetBtn').onclick = () => {
+  Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+  Object.keys(submitted).forEach(k => delete submitted[k]);
+  current = 0;
+  closeResetModal();
+  showQuizView();
+  render();
+};
+document.getElementById('resetFromResultsBtn').onclick = openResetModal;
+
+/* ---------- Finish / Summary ---------- */
+const finishModal = document.getElementById('finishModal');
+function openFinishModal() {
+  const answeredN = Object.keys(submitted).length;
+  const unansweredN = QUESTIONS.length - answeredN;
+  const notSubmittedButChosen = Object.keys(userAnswers).filter(k => !submitted[k]).length;
+  let msg = "You're about to see your final summary. You can still come back and review individual questions afterward.";
+  if (unansweredN > 0) {
+    msg = unansweredN + ' of ' + QUESTIONS.length + ' question(s) are still unanswered or not submitted' +
+      (notSubmittedButChosen ? ' (' + notSubmittedButChosen + ' selected but not submitted)' : '') +
+      '. Finishing now will count those as unanswered/incorrect. Continue?';
+  }
+  document.getElementById('finishModalText').textContent = msg;
+  finishModal.classList.add('show');
+}
+function closeFinishModal() { finishModal.classList.remove('show'); }
+document.getElementById('finishBtn').onclick = openFinishModal;
+document.getElementById('cancelFinishBtn').onclick = closeFinishModal;
+document.getElementById('confirmFinishBtn').onclick = () => {
+  closeFinishModal();
+  showResultsView();
+};
+
+function showQuizView() {
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('progressWrap').style.display = '';
+  document.getElementById('navGrid').style.display = '';
+  document.getElementById('card').style.display = '';
+  document.getElementById('summaryBar').style.display = '';
+}
+
+function showResultsView() {
+  // Treat any selected-but-not-submitted answer as submitted for final grading purposes
+  Object.keys(userAnswers).forEach(k => { if (!submitted[k]) submitted[k] = true; });
+  updateNav();
+  updateProgress();
+
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('navGrid').style.display = 'none';
+  document.getElementById('card').style.display = 'none';
+  document.getElementById('summaryBar').style.display = 'none';
+  document.getElementById('resultsPage').classList.add('show');
+
+  const total = QUESTIONS.length;
+  let correctN = 0, wrongN = 0;
+  const rows = QUESTIONS.map((q, i) => {
+    const chosen = userAnswers[i];
+    const isSubmitted = !!submitted[i];
+    let status = 'unanswered';
+    if (isSubmitted && chosen) {
+      status = (chosen === q.correct) ? 'correct' : 'wrong';
+      if (status === 'correct') correctN++; else wrongN++;
+    }
+    return { q, chosen, status };
+  });
+  const answeredN = correctN + wrongN;
+  const unansweredN = total - answeredN;
+  const pct = total ? Math.round((correctN / total) * 100) : 0;
+  const passThreshold = 70;
+  const passed = pct >= passThreshold;
+
+  document.getElementById('scorePctNum').textContent = pct + '%';
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct);
+  const statusEl = document.getElementById('statusLine');
+  statusEl.textContent = passed ? ('PASS — ' + correctN + ' / ' + total + ' correct') : ('NOT PASSING — ' + correctN + ' / ' + total + ' correct');
+  statusEl.className = 'status-line ' + (passed ? 'pass' : 'fail');
+
+  document.getElementById('rsTotal').textContent = total;
+  document.getElementById('rsAnswered').textContent = answeredN;
+  document.getElementById('rsCorrect').textContent = correctN;
+  document.getElementById('rsWrong').textContent = wrongN;
+  document.getElementById('rsUnanswered').textContent = unansweredN;
+
+  document.getElementById('cntAll').textContent = total;
+  document.getElementById('cntCorrect').textContent = correctN;
+  document.getElementById('cntWrong').textContent = wrongN;
+  document.getElementById('cntUnanswered').textContent = unansweredN;
+
+  window.__resultRows = rows;
+  window.__currentFilter = 'all';
+  renderResultRows('all');
+}
+
+function renderResultRows(filter) {
+  const rows = window.__resultRows || [];
+  const container = document.getElementById('resultRows');
+  container.innerHTML = '';
+  rows.filter(r => filter === 'all' ? true : r.status === filter).forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'result-row is-' + r.status;
+    const badgeText = r.status === 'correct' ? 'Correct' : r.status === 'wrong' ? 'Incorrect' : 'Unanswered';
+    let ansHtml = '';
+    if (r.status === 'unanswered') {
+      ansHtml = '<div class="rr-ans">Correct answer: <strong>' + r.q.correct + '. ' + r.q.options[r.q.correct] + '</strong></div>';
+    } else {
+      ansHtml = '<div class="rr-ans">Your answer: <strong>' + r.chosen + '. ' + r.q.options[r.chosen] + '</strong></div>';
+      if (r.status === 'wrong') {
+        ansHtml += '<div class="rr-ans">Correct answer: <strong>' + r.q.correct + '. ' + r.q.options[r.q.correct] + '</strong></div>';
+      }
+    }
+    div.innerHTML =
+      '<div class="rr-head"><span class="rr-num">Question ' + r.q.number + '</span><span class="rr-badge">' + badgeText + '</span></div>' +
+      '<div class="rr-q">' + r.q.question + '</div>' +
+      ansHtml +
+      '<div class="rr-reason"><strong>Why:</strong> ' + r.q.reason + '</div>';
+    container.appendChild(div);
+  });
+}
+
+document.querySelectorAll('.filter-row button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderResultRows(btn.getAttribute('data-filter'));
+  };
+});
+
+document.getElementById('reviewBtn').onclick = () => {
+  document.getElementById('reviewSection').scrollIntoView({ behavior: 'smooth' });
+};
+
+buildNav();
+render();
+</script>
+</body>
+</html>
