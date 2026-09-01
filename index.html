@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certification Prep | Mock Exams for CCAR-P &amp; CCDV-F</title>
+<meta name="description" content="Free mock exams and practice tests for Anthropic's Claude certifications: Claude Certified Architect – Professional (CCAR-P, two mock exams — 98 and 59 questions) and Claude Certified Developer – Foundations (CCDV-F, 53 questions). Instant feedback, detailed explanations, and a final score report.">
+<meta name="author" content="Sandeep Pachauri">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Claude Certification Practice Exams",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Claude Certified Architect – Professional (CCAR-P) Mock Exams (Mock-1: 98Q, Mock-2: 59Q)",
+      "url": "https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/CCAR_P.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Claude Certified Developer – Foundations (CCDV-F) Mock Exam",
+      "url": "https://sandeeppachauri.github.io/Claude_Exams_Developer_Architect/exam_quiz.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --sun: #da7756;
+    --sun-bright: #e8916f;
+    --sun-light: #f3ded3;
+    --stone: #6b6259;
+    --stone-dark: #3d3929;
+    --stone-darker: #262420;
+    --stone-light: #e8e2d5;
+    --stone-lightest: #faf8f4;
+    --correct: #4d7c4a;
+    --correct-bg: #dcecd8;
+    --wrong: #b3452f;
+    --wrong-bg: #f6ded7;
+    --shadow: 0 8px 24px rgba(38,36,32,0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, var(--sun-light) 0%, #fbeee6 35%, var(--stone-light) 70%, var(--stone-lightest) 100%);
+    min-height: 100vh;
+    color: var(--stone-darker);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 70px; }
+
+  header.hero { text-align: center; margin-bottom: 40px; }
+  header.hero .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--stone-darker); color: var(--sun-light);
+    padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.5px; margin-bottom: 18px;
+  }
+  header.hero h1 {
+    font-size: 2.4rem; margin: 0 0 14px; color: var(--stone-darker);
+    letter-spacing: -0.5px; font-weight: 800;
+  }
+  header.hero h1 span { color: var(--sun); }
+  header.hero p.lead {
+    max-width: 720px; margin: 0 auto; color: var(--stone-dark);
+    font-size: 1.08rem; line-height: 1.6;
+  }
+
+  .stats-row {
+    display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+    margin: 32px 0 8px;
+  }
+  .stat-pill {
+    background: var(--stone-lightest); border: 1px solid var(--stone-light);
+    border-radius: 14px; padding: 14px 24px; text-align: center; box-shadow: var(--shadow);
+    min-width: 140px;
+  }
+  .stat-pill .num { font-size: 1.6rem; font-weight: 800; color: var(--sun); display: block; }
+  .stat-pill .label { font-size: 0.8rem; color: var(--stone-dark); font-weight: 600; }
+
+  .exam-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px; margin: 44px 0;
+  }
+  .exam-card {
+    background: var(--stone-lightest); border-radius: 20px; box-shadow: var(--shadow);
+    border: 1px solid var(--stone-light); padding: 28px; display: flex; flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .exam-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(38,36,32,0.22); }
+  .exam-card .tier {
+    display: inline-block; align-self: flex-start; background: var(--sun-light); color: var(--sun);
+    font-weight: 800; font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+  }
+  .exam-card .tier.pro { background: var(--stone-darker); color: var(--sun-light); }
+  .exam-card h2 { margin: 0 0 8px; font-size: 1.3rem; color: var(--stone-darker); }
+  .exam-card .code { font-family: monospace; color: var(--stone); font-weight: 700; font-size: 0.85rem; margin-bottom: 14px; }
+  .exam-card p.desc { color: var(--stone-dark); line-height: 1.55; font-size: 0.95rem; margin: 0 0 18px; flex-grow: 1; }
+  .exam-card .meta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .exam-card .meta-item { font-size: 0.82rem; color: var(--stone-dark); background: var(--stone-light); padding: 5px 12px; border-radius: 10px; font-weight: 600; }
+  .exam-card .domains { margin: 0 0 22px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .exam-card .domains li { font-size: 0.76rem; background: #fff; border: 1px solid var(--stone-light); color: var(--stone-dark); padding: 4px 10px; border-radius: 8px; }
+  .exam-card .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--sun); color: #fff; }
+  .btn-primary:hover { background: var(--sun-bright); }
+  .btn-outline { background: transparent; color: var(--stone-darker); border: 2px solid var(--stone-light); }
+  .btn-outline:hover { border-color: var(--sun); color: var(--sun); }
+
+  section.panel {
+    background: var(--stone-lightest); border: 1px solid var(--stone-light); border-radius: 20px;
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 28px;
+  }
+  section.panel h2 {
+    margin: 0 0 18px; font-size: 1.35rem; color: var(--stone-darker);
+    display: flex; align-items: center; gap: 10px;
+  }
+  section.panel h2 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); display: inline-block; }
+
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  }
+  .tech-item { border-left: 3px solid var(--sun); padding-left: 14px; }
+  .tech-item h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--stone-darker); }
+  .tech-item p { margin: 0; font-size: 0.88rem; color: var(--stone-dark); line-height: 1.5; }
+
+  .feature-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .feature-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; color: var(--stone-dark); line-height: 1.5; }
+  .feature-list li .check { color: var(--correct); font-weight: 800; flex-shrink: 0; }
+
+  footer { text-align: center; color: var(--stone-dark); font-size: 0.85rem; margin-top: 30px; }
+  footer a { color: var(--sun); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    header.hero h1 { font-size: 1.7rem; }
+    section.panel { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">🧭 Claude Certification Prep Hub</span>
+    <h1>Practice Exams for <span>Anthropic Claude</span> Certifications</h1>
+    <p class="lead">Free, self-graded mock exams that mirror the real Claude Certified Developer and Claude Certified Architect exam guides — scenario-based questions, instant feedback, detailed explanations, and a final score report. No signup required.</p>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-pill"><span class="num">3</span><span class="label">Practice Exams</span></div>
+    <div class="stat-pill"><span class="num">210</span><span class="label">Total Questions</span></div>
+    <div class="stat-pill"><span class="num">100%</span><span class="label">Free &amp; Open</span></div>
+    <div class="stat-pill"><span class="num">0</span><span class="label">Signup Required</span></div>
+  </div>
+
+  <div class="exam-grid">
+
+    <div class="exam-card">
+      <span class="tier">Foundations</span>
+      <h2>☀️ Claude Certified Developer</h2>
+      <div class="code">CCDV-F &middot; Foundations Level</div>
+      <p class="desc">A 53-question scenario-based mock exam covering the fundamentals of building with Claude: prompting, the API, tool use, and everyday developer workflows. Ideal starting point before attempting the Professional-level Architect exam.</p>
+      <div class="meta-row">
+        <span class="meta-item">📝 53 questions</span>
+        <span class="meta-item">⏱️ Self-paced</span>
+        <span class="meta-item">📊 Instant scoring</span>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="exam_quiz.html" target="_blank" rel="noopener">Start CCDV-F Exam →</a>
+      </div>
+    </div>
+
+    <div class="exam-card">
+      <span class="tier pro">Professional</span>
+      <h2>🏛️ Claude Certified Architect</h2>
+      <div class="code">CCAR-P &middot; Professional Level</div>
+      <p class="desc">Two scenario-based mock exams for solution architects designing production Claude systems — Mock-1 (98 questions) and Mock-2 (59 questions) — covering solution design, prompting &amp; context engineering, integration, evaluation, governance, and stakeholder communication.</p>
+      <div class="meta-row">
+        <span class="meta-item">📝 Mock-1: 98 questions</span>
+        <span class="meta-item">📝 Mock-2: 59 questions</span>
+        <span class="meta-item">⏱️ Self-paced</span>
+        <span class="meta-item">📊 Instant scoring</span>
+      </div>
+      <ul class="domains">
+        <li>Solution Design</li>
+        <li>Prompting &amp; Context Engineering</li>
+        <li>Integration</li>
+        <li>Evaluation &amp; Optimization</li>
+        <li>Governance &amp; Risk</li>
+        <li>Stakeholder Communication</li>
+        <li>Developer Productivity</li>
+      </ul>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="CCAR_P.html" target="_blank" rel="noopener">Start CCAR-P Exam →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="panel">
+    <h2><span class="dot"></span>What's inside each exam</h2>
+    <ul class="feature-list">
+      <li><span class="check">✓</span> Scenario-based, multiple-choice and multi-select questions written to mirror the real exam format</li>
+      <li><span class="check">✓</span> Instant per-question feedback with a verdict and a detailed explanation of the correct answer</li>
+      <li><span class="check">✓</span> Live progress tracking with a running correct/wrong tally as you go</li>
+      <li><span class="check">✓</span> A final Exam Summary screen with your score and a breakdown of every question you answered</li>
+      <li><span class="check">✓</span> A "Reset exam" option to retake the test as many times as you like</li>
+      <li><span class="check">✓</span> Fully client-side — nothing you answer is sent anywhere or stored on a server</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2><span class="dot"></span>Technical details</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <h3>Stack</h3>
+        <p>Single-file HTML, CSS &amp; vanilla JavaScript — no frameworks, no build step, no external runtime dependencies beyond a Google Font.</p>
+      </div>
+      <div class="tech-item">
+        <h3>Hosting</h3>
+        <p>Served as static pages via GitHub Pages directly from this repository — anyone can fork it and run their own copy.</p>
+      </div>
+      <div class="tech-item">
+        <h3>Data model</h3>
+        <p>Questions, options, correct answers, and explanations are embedded as a JSON-like array inside each page's script — easy to audit or extend.</p>
+      </div>
+      <div class="tech-item">
+        <h3>Privacy</h3>
+        <p>No cookies, no analytics, no accounts. All exam state lives in the browser tab for the duration of your session only.</p>
+      </div>
+      <div class="tech-item">
+        <h3>SEO &amp; structured data</h3>
+        <p>Each exam page ships Schema.org <code>Quiz</code> and <code>BreadcrumbList</code> JSON-LD, plus meta descriptions, so search engines can surface them directly.</p>
+      </div>
+      <div class="tech-item">
+        <h3>Accessibility</h3>
+        <p>Semantic headings, keyboard-usable controls, and high-contrast color pairings for question, option and feedback states.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="dot"></span>How to use this repo</h2>
+    <ul class="feature-list">
+      <li><span class="check">1</span> Pick an exam above based on your target certification level (Foundations or Professional).</li>
+      <li><span class="check">2</span> Work through every question — you'll get feedback and an explanation immediately after each answer.</li>
+      <li><span class="check">3</span> Use "Finish exam" any time to jump to your Exam Summary and see a full breakdown.</li>
+      <li><span class="check">4</span> Use "Reset exam" to clear your answers and retake the test until you're consistently scoring well.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Built &amp; maintained by <a href="https://github.com/sandeeppachauri" target="_blank" rel="noopener">Sandeep Pachauri</a>
+    <br>These are unofficial, community-built practice exams and are not affiliated with or endorsed by Anthropic.
+  </footer>
+
+</div>
+</body>
+</html>
