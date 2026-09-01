@@ -111,10 +111,10 @@
   .summary-bar .correct-num { color: var(--correct); }
   .summary-bar .wrong-num { color: var(--wrong); }
 
-  .top-actions { width: 100%; max-width: 1180px; display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
-  button.reset-btn { background: var(--wrong); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  .top-actions { flex: 0 0 auto; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 0; flex-wrap: nowrap; }
+  button.reset-btn { background: var(--wrong); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
   button.reset-btn:hover { background: #93321f; transform: translateY(-1px); }
-  button.finish-btn { background: var(--correct); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  button.finish-btn { background: var(--correct); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
   button.finish-btn:hover { background: #3d6339; transform: translateY(-1px); }
 
   .modal-overlay { position: fixed; inset: 0; background: rgba(47,43,39,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
@@ -134,9 +134,9 @@
   .results-modal-inner { width: 100%; max-width: 900px; position: relative; }
   .results-modal-close { position: absolute; top: -6px; right: 0; background: var(--stone-darker); color: var(--sun-light); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; font-weight: 800; cursor: pointer; z-index: 5; }
   .results-modal-close:hover { background: var(--stone-dark); }
-  .view-icon-btn { flex: 0 0 auto; width: 44px; padding: 0; border-radius: 12px; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); font-size: 1.15rem; cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; }
+  .view-icon-btn { flex: 0 0 auto; width: 34px; padding: 0; border-radius: 10px; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); font-size: 0.95rem; cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; }
   .view-icon-btn:hover { background: var(--sun-light); }
-  .tab-with-view { flex: 1; display: flex; gap: 6px; }
+  .tab-with-view { flex: 1; display: flex; gap: 4px; min-width: 0; }
   .tab-with-view .tab-btn { border-radius: 12px 0 0 12px; }
   .tab-with-view .view-icon-btn { border-radius: 0 12px 12px 0; border-left: none; }
   .results-hero { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); text-align: center; margin-bottom: 20px; }
@@ -172,10 +172,12 @@
 
   @media (max-width: 600px) { .card { padding: 20px; } header h1 { font-size: 1.4rem; } }
 
-.tab-bar { width: 100%; max-width: 1180px; display: flex; gap: 10px; margin-bottom: 14px; }
-.tab-btn { flex: 1; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; }
+.tab-bar-row { width: 100%; max-width: 1180px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab-bar { flex: 1 1 320px; display: flex; gap: 8px; min-width: 0; }
+.tab-btn { flex: 1; padding: 9px 12px; border-radius: 10px; border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); font-weight: 700; cursor: pointer; font-size: 0.82rem; white-space: nowrap; transition: all 0.15s ease; }
 .tab-btn:hover { background: var(--sun-light); }
 .tab-btn.active { background: var(--stone-darker); color: var(--sun-light); border-color: var(--stone-darker); }
+@media (max-width: 720px) { .tab-bar-row { flex-direction: column; align-items: stretch; } .top-actions { justify-content: stretch; } .top-actions button { flex: 1; } }
 .quiz-tab { display: none; width: 100%; }
 .quiz-tab.active { display: flex; flex-direction: column; align-items: center; width: 100%; }
 </style>
@@ -187,6 +189,7 @@
   <p style="font-size:0.85rem; font-weight:400; max-width:700px; margin:10px auto 0;">This free mock exam helps you prepare for the Claude Certified Architect &ndash; Professional (CCAR-P) exam by Anthropic, covering Solution Design &amp; Architecture, Claude Models/Prompting &amp; Context Engineering, Integration, Evaluation/Testing &amp; Optimization, Governance/Safety &amp; Risk Management, Stakeholder Communication &amp; Lifecycle Management, and Developer Productivity &amp; Operational Enablement &mdash; with instant feedback, answer explanations, and a final score report. Some questions require selecting two (or more) correct answers, matching the exam's multiple-response format. Use the tabs below to switch between Mock-1 and Mock-2 &mdash; each tab tracks its own progress independently.</p>
 </header>
 
+<div class="tab-bar-row">
 <div class="tab-bar">
   <div class="tab-with-view">
     <button class="tab-btn active" id="tabBtnM1" onclick="switchTab('m1')">Mock-1 (98 Questions)</button>
@@ -197,12 +200,17 @@
     <button class="view-icon-btn" title="View Mock-2 summary" onclick="openResultsModal('_m2')">&#128065;&#65039;</button>
   </div>
 </div>
-
-<div class="quiz-tab active" id="tab_m1">
-<div class="top-actions">
+<div class="top-actions" id="topActions_m1">
   <button class="finish-btn" id="finishBtn_m1">&#127942; Finish &amp; See Summary</button>
   <button class="reset-btn" id="resetBtn_m1">&#8635; Reset / Restart</button>
 </div>
+<div class="top-actions" id="topActions_m2" style="display:none;">
+  <button class="finish-btn" id="finishBtn_m2">&#127942; Finish &amp; See Summary</button>
+  <button class="reset-btn" id="resetBtn_m2">&#8635; Reset / Restart</button>
+</div>
+</div>
+
+<div class="quiz-tab active" id="tab_m1">
 
 <div class="progress-wrap" id="progressWrap_m1">
   <div class="progress-bar"><div class="progress-fill" id="progressFill_m1"></div></div>
@@ -292,10 +300,6 @@
 
 </div>
 <div class="quiz-tab" id="tab_m2">
-<div class="top-actions">
-  <button class="finish-btn" id="finishBtn_m2">&#127942; Finish &amp; See Summary</button>
-  <button class="reset-btn" id="resetBtn_m2">&#8635; Reset / Restart</button>
-</div>
 
 <div class="progress-wrap" id="progressWrap_m2">
   <div class="progress-bar"><div class="progress-fill" id="progressFill_m2"></div></div>
@@ -681,6 +685,8 @@ function switchTab(tab) {
   document.getElementById('tab_m2').classList.toggle('active', tab === 'm2');
   document.getElementById('tabBtnM1').classList.toggle('active', tab === 'm1');
   document.getElementById('tabBtnM2').classList.toggle('active', tab === 'm2');
+  document.getElementById('topActions_m1').style.display = (tab === 'm1') ? 'flex' : 'none';
+  document.getElementById('topActions_m2').style.display = (tab === 'm2') ? 'flex' : 'none';
 }
 
 function openResultsModal(suffix) {

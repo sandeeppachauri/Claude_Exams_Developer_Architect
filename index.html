@@ -131,6 +131,28 @@
     display: flex; align-items: center; gap: 10px;
   }
   section.panel h2 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); display: inline-block; }
+  .panel-sub { margin: -10px 0 22px; color: var(--stone-dark); font-size: 0.92rem; font-style: italic; }
+  .panel-sub a { color: var(--sun); font-weight: 600; text-decoration: none; }
+  .panel-sub a:hover { text-decoration: underline; }
+
+  .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .path-card { background: #fff; border: 1px solid var(--stone-light); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .path-level { align-self: flex-start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--sun); }
+  .path-level.pro { color: var(--stone-darker); }
+  .path-card h3 { margin: 0; font-size: 1.15rem; color: var(--stone-darker); }
+  .path-price { font-size: 1.7rem; font-weight: 800; color: var(--stone-darker); margin: 4px 0; }
+  .path-audience { margin: 0; font-size: 0.88rem; color: var(--stone-dark); line-height: 1.45; min-height: 2.6em; }
+  .path-role { margin: 0; font-size: 0.88rem; font-weight: 700; color: var(--stone-darker); }
+
+  .table-scroll { overflow-x: auto; border-radius: 14px; border: 1px solid var(--stone-light); }
+  table.glance-table { width: 100%; border-collapse: collapse; min-width: 720px; background: #fff; }
+  table.glance-table th, table.glance-table td { padding: 14px 16px; text-align: center; font-size: 0.88rem; border-bottom: 1px solid var(--stone-light); }
+  table.glance-table thead th { background: var(--sun); color: #fff; font-weight: 700; }
+  table.glance-table thead th span { display: block; font-weight: 500; font-size: 0.78rem; opacity: 0.9; }
+  table.glance-table tbody th { background: var(--stone-darker); color: var(--sun-light); font-weight: 700; text-align: left; white-space: nowrap; }
+  table.glance-table tbody td { color: var(--stone-dark); }
+  table.glance-table tbody tr:nth-child(even) td { background: var(--stone-lightest); }
+  table.glance-table tbody tr:last-child th, table.glance-table tbody tr:last-child td { border-bottom: none; }
 
   .tech-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
@@ -212,6 +234,96 @@
     </div>
 
   </div>
+
+  <section class="panel">
+    <h2><span class="dot"></span>Claude Certification Path</h2>
+    <p class="panel-sub">Anthropic's Partner Certifications — <a href="https://anthropic-partners.skilljar.com" target="_blank" rel="noopener">anthropic-partners.skilljar.com</a></p>
+    <div class="path-grid">
+      <div class="path-card">
+        <span class="path-level">Foundations</span>
+        <h3>Certified Associate</h3>
+        <div class="path-price">$99</div>
+        <p class="path-audience">Consultants, sellers, delivery leads</p>
+        <p class="path-role">Non-technical / Sales / Delivery</p>
+      </div>
+      <div class="path-card">
+        <span class="path-level">Foundations</span>
+        <h3>Certified Developer</h3>
+        <div class="path-price">$125</div>
+        <p class="path-audience">Engineers building with Claude API, Claude Code, MCP</p>
+        <p class="path-role">Engineers &amp; Developers</p>
+      </div>
+      <div class="path-card">
+        <span class="path-level">Foundations</span>
+        <h3>Certified Architect</h3>
+        <div class="path-price">$125</div>
+        <p class="path-audience">Partners designing end-to-end Claude solutions</p>
+        <p class="path-role">Solution &amp; Technical Architects</p>
+      </div>
+      <div class="path-card">
+        <span class="path-level pro">Professional</span>
+        <h3>Certified Architect</h3>
+        <div class="path-price">$175</div>
+        <p class="path-audience">Advanced architects — agentic architecture at scale</p>
+        <p class="path-role">Solution &amp; Enterprise Architects</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="dot"></span>Certification Exams at a Glance</h2>
+    <p class="panel-sub">Format, length, and readiness benchmarks for each Anthropic Partner Certification exam</p>
+    <div class="table-scroll">
+      <table class="glance-table">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Certified Associate<br><span>(Foundations)</span></th>
+            <th>Certified Developer<br><span>(Foundations)</span></th>
+            <th>Certified Architect<br><span>(Foundations)</span></th>
+            <th>Certified Architect<br><span>(Professional)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Questions</th>
+            <td>~60</td>
+            <td>~53</td>
+            <td>~60</td>
+            <td>~63</td>
+          </tr>
+          <tr>
+            <th>Question type</th>
+            <td>Multiple-choice, standalone items</td>
+            <td>Multiple-choice / multi-response items</td>
+            <td>Scenario-based design tradeoffs</td>
+            <td>Scenario-based, standalone items</td>
+          </tr>
+          <tr>
+            <th>Duration</th>
+            <td>120 minutes</td>
+            <td>120 minutes</td>
+            <td>120 minutes</td>
+            <td>120 minutes</td>
+          </tr>
+          <tr>
+            <th>Passing score</th>
+            <td>720 / 1000</td>
+            <td>720 / 1000</td>
+            <td>720 / 1000</td>
+            <td>720 / 1000</td>
+          </tr>
+          <tr>
+            <th>Technical skills needed</th>
+            <td>None — built for non-technical roles</td>
+            <td>Python or TypeScript; comfort with REST APIs &amp; command line</td>
+            <td>Hands-on Claude building experience (~6+ months)</td>
+            <td>3+ yrs systems architecture / platform engineering experience with hands-on Claude (~6+ months)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="panel">
     <h2><span class="dot"></span>What's inside each exam</h2>
