@@ -191,6 +191,11 @@
   .about-panel .about-text p { margin: 0; font-size: 0.92rem; color: var(--stone-dark); line-height: 1.55; }
   .about-panel .about-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .about-panel .about-badges span { background: var(--sun-light); color: var(--sun); font-weight: 700; font-size: 0.76rem; padding: 4px 12px; border-radius: 20px; }
+  table.cert-table { margin-top: 14px; border-collapse: collapse; font-size: 0.86rem; }
+  table.cert-table td { padding: 6px 10px 6px 0; color: var(--stone-dark); border-bottom: 1px solid var(--stone-light); }
+  table.cert-table tr:last-child td { border-bottom: none; }
+  table.cert-table .cert-check { padding-right: 6px; width: 1%; }
+  table.cert-table .cert-date { font-weight: 700; color: var(--stone-darker); white-space: nowrap; text-align: right; }
 
   footer { text-align: center; color: var(--stone-dark); font-size: 0.85rem; margin-top: 30px; }
   footer a { color: var(--sun); text-decoration: none; font-weight: 600; }
@@ -219,10 +224,17 @@
       <p>Enterprise Integration Architect with 14+ years across Oracle SOA Suite, OIC, and database integration, now focused on applying that middleware discipline to agentic AI — building accelerators, orchestration patterns, and production integrations on the Claude Agent SDK and MCP.</p>
       <div class="about-badges">
         <span>14+ yrs experience</span>
-        <span>2 Claude certifications</span>
+        <span>3 Claude certifications</span>
         <span>Oracle SOA &amp; OIC</span>
         <span>Agentic AI / MCP</span>
       </div>
+      <table class="cert-table">
+        <tbody>
+          <tr><td class="cert-check">✅</td><td>Claude Developer &ndash; Foundations</td><td class="cert-date">Aug 2026</td></tr>
+          <tr><td class="cert-check">✅</td><td>Claude Certified Architect &ndash; Foundations</td><td class="cert-date">May 2026</td></tr>
+          <tr><td class="cert-check">✅</td><td>Claude Certified Architect &ndash; Professional</td><td class="cert-date">Aug 2026</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
