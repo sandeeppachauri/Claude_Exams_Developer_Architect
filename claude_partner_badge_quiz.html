@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Partner Badge – Claude Code Mock Exam &amp; Practice Test | 34-Question Quiz with Answers</title>
+<meta name="description" content="Free Claude Partner Badge - Claude Code mock exam with 34 scenario-based practice questions, instant feedback, detailed answer explanations, and a final score report.">
+<meta name="author" content="Sandeep Pachauri">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #da7756;
+    --sun-bright: #e8916f;
+    --sun-light: #f3ded3;
+    --stone: #6b6259;
+    --stone-dark: #3d3929;
+    --stone-darker: #262420;
+    --stone-light: #e8e2d5;
+    --stone-lightest: #faf8f4;
+    --correct: #4d7c4a;
+    --correct-bg: #dcecd8;
+    --wrong: #b3452f;
+    --wrong-bg: #f6ded7;
+    --shadow: 0 8px 24px rgba(38,36,32,0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, var(--sun-light) 0%, #fbeee6 35%, var(--stone-light) 70%, var(--stone-lightest) 100%);
+    min-height: 100vh;
+    color: var(--stone-darker);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 60px;
+  }
+  header { width: 100%; max-width: 900px; text-align: center; margin-bottom: 20px; }
+  header h1 { color: var(--stone-darker); font-size: 1.8rem; margin: 0 0 4px; letter-spacing: 0.5px; }
+  header p { margin: 0; color: var(--stone-dark); font-weight: 600; }
+  .progress-wrap { width: 100%; max-width: 900px; margin-bottom: 18px; }
+  .progress-bar { background: rgba(47,43,39,0.15); border-radius: 20px; height: 10px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--stone-dark), var(--sun-bright)); transition: width 0.3s ease; }
+  .nav-grid { display: none !important; }
+  .card { width: 100%; max-width: 900px; background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); }
+  .q-label { display: inline-block; background: var(--stone-darker); color: var(--sun-light); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px; }
+  .q-text { font-size: 1.15rem; line-height: 1.5; margin-bottom: 24px; color: var(--stone-darker); font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .option { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 2px solid var(--stone-light); border-radius: 12px; background: #fffdf9; cursor: pointer; transition: all 0.15s ease; line-height: 1.4; }
+  .option:hover { border-color: var(--sun); background: var(--sun-light); }
+  .option.selected { border-color: var(--sun-bright); background: var(--sun-light); box-shadow: 0 0 0 2px var(--sun-bright); }
+  .option .letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--stone); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+  .option.selected .letter { background: var(--stone-darker); }
+  .option.locked { cursor: default; }
+  .option.locked:hover { border-color: var(--stone-light); background: #fffdf9; }
+  .option.correct-answer { border-color: var(--correct); background: var(--correct-bg); }
+  .option.correct-answer .letter { background: var(--correct); }
+  .option.wrong-answer { border-color: var(--wrong); background: var(--wrong-bg); }
+  .option.wrong-answer .letter { background: var(--wrong); }
+  .btn-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  button.action { background: var(--stone-darker); color: var(--sun-light); border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.1s ease, background 0.2s ease; }
+  button.action:hover { background: var(--stone-dark); transform: translateY(-1px); }
+  button.action:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  button.submit-btn { background: var(--sun-bright); color: var(--stone-darker); }
+  button.submit-btn:hover { background: var(--sun); }
+  .feedback { margin-top: 20px; padding: 18px; border-radius: 12px; font-size: 0.98rem; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--correct-bg); border: 2px solid var(--correct); color: var(--stone-darker); }
+  .feedback.wrong { background: var(--wrong-bg); border: 2px solid var(--wrong); color: var(--stone-darker); }
+  .feedback .verdict { font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .feedback.correct .verdict { color: var(--correct); }
+  .feedback.wrong .verdict { color: var(--wrong); }
+  .summary-bar { width: 100%; max-width: 900px; background: var(--stone-lightest); border-radius: 14px; padding: 14px 20px; margin-top: 18px; box-shadow: var(--shadow); display: flex; justify-content: space-around; font-weight: 700; color: var(--stone-darker); flex-wrap: wrap; gap: 10px; }
+  .summary-bar .stat { text-align: center; }
+  .summary-bar .stat .num { font-size: 1.4rem; display: block; }
+  .summary-bar .correct-num { color: var(--correct); }
+  .summary-bar .wrong-num { color: var(--wrong); }
+
+  .top-actions { width: 100%; max-width: 900px; display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
+  button.reset-btn { background: var(--wrong); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  button.reset-btn:hover { background: #93321f; transform: translateY(-1px); }
+  button.finish-btn { background: var(--correct); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, transform 0.1s ease; }
+  button.finish-btn:hover { background: #3d6339; transform: translateY(-1px); }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(47,43,39,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal-overlay.show { display: flex; }
+  .modal-box { background: var(--stone-lightest); border-radius: 16px; padding: 28px; max-width: 420px; width: 100%; box-shadow: var(--shadow); text-align: center; }
+  .modal-box h3 { margin-top: 0; color: var(--stone-darker); }
+  .modal-box p { color: var(--stone-dark); line-height: 1.5; }
+  .modal-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+  .modal-actions button { padding: 10px 22px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; }
+  .modal-actions .confirm-btn { background: var(--wrong); color: #fff; }
+  .modal-actions .cancel-btn { background: var(--stone-light); color: var(--stone-darker); }
+
+  #resultsPage { display: none; width: 100%; max-width: 900px; }
+  #resultsPage.show { display: block; }
+  .results-hero { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 32px; border: 1px solid var(--stone-light); text-align: center; margin-bottom: 20px; }
+  .results-hero .score-circle { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: conic-gradient(var(--correct) calc(var(--pct, 0) * 1%), var(--stone-light) 0); box-shadow: inset 0 0 0 8px var(--stone-lightest); }
+  .results-hero .score-circle .pct-num { font-size: 1.8rem; font-weight: 800; color: var(--stone-darker); }
+  .results-hero .score-circle .pct-label { font-size: 0.75rem; color: var(--stone-dark); font-weight: 700; }
+  .results-hero h2 { margin: 8px 0 4px; color: var(--stone-darker); }
+  .results-hero .status-line { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+  .results-hero .status-line.pass { color: var(--correct); }
+  .results-hero .status-line.fail { color: var(--wrong); }
+  .results-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 20px; }
+  .results-stats-grid .rs-item { background: rgba(255,255,255,0.5); border-radius: 12px; padding: 14px; }
+  .results-stats-grid .rs-item .rs-num { font-size: 1.5rem; font-weight: 800; display: block; }
+  .results-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .results-detail { background: var(--stone-lightest); border-radius: 18px; box-shadow: var(--shadow); padding: 24px; border: 1px solid var(--stone-light); }
+  .results-detail h3 { margin-top: 0; color: var(--stone-darker); }
+  .result-row { border: 2px solid var(--stone-light); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fffdf9; }
+  .result-row.is-correct { border-color: var(--correct); background: var(--correct-bg); }
+  .result-row.is-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .result-row.is-unanswered { border-color: var(--stone); background: #fff; }
+  .result-row .rr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .result-row .rr-num { font-weight: 800; color: var(--stone-darker); }
+  .result-row .rr-badge { font-weight: 800; font-size: 0.8rem; padding: 3px 12px; border-radius: 20px; }
+  .result-row.is-correct .rr-badge { background: var(--correct); color: #fff; }
+  .result-row.is-wrong .rr-badge { background: var(--wrong); color: #fff; }
+  .result-row.is-unanswered .rr-badge { background: var(--stone); color: #fff; }
+  .result-row .rr-q { font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+  .result-row .rr-ans { font-size: 0.92rem; margin-bottom: 4px; }
+  .result-row .rr-reason { font-size: 0.9rem; margin-top: 8px; color: var(--stone-dark); }
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-row button { border: 2px solid var(--stone); background: var(--stone-lightest); color: var(--stone-darker); padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .filter-row button.active { background: var(--stone-darker); color: var(--sun-light); }
+
+  @media (max-width: 600px) { .card { padding: 20px; } header h1 { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎖️ Claude Partner Badge – Claude Code Mock Exam</h1>
+  <p>Practice test · 34 scenario-based questions · Choose an answer and submit to see if you're correct, with a detailed explanation</p>
+  <p style="font-size:0.85rem; font-weight:400; max-width:700px; margin:10px auto 0;">Covers Claude Code deployment architecture, permissions and hooks, MCP/plugin governance, enterprise auth (SSO/SCIM/JIT), model selection, cost chargeback, compliance (ZDR/DLP), and engagement rollout best practices.</p>
+</header>
+
+<div class="top-actions">
+  <button class="finish-btn" id="finishBtn">🏆 Finish &amp; See Summary</button>
+  <button class="reset-btn" id="resetBtn">↻ Reset / Restart</button>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="nav-grid" id="navGrid"></div>
+
+<div class="card" id="card">
+  <span class="q-label" id="qLabel">Question 1 of 34</span>
+  <div class="q-text" id="qText"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="btn-row">
+    <button class="action" id="prevBtn">← Previous</button>
+    <button class="action submit-btn" id="submitBtn">Submit Answer</button>
+    <button class="action" id="nextBtn">Next →</button>
+  </div>
+</div>
+
+<div class="summary-bar" id="summaryBar">
+  <div class="stat"><span class="num" id="answeredCount">0</span>Answered</div>
+  <div class="stat"><span class="num correct-num" id="correctCount">0</span>Correct</div>
+  <div class="stat"><span class="num wrong-num" id="wrongCount">0</span>Incorrect</div>
+</div>
+
+<div id="resultsPage">
+  <div class="results-hero">
+    <div class="score-circle" id="scoreCircle">
+      <span class="pct-num" id="scorePctNum">0%</span>
+      <span class="pct-label">SCORE</span>
+    </div>
+    <div class="status-line" id="statusLine">&nbsp;</div>
+    <h2>Exam Summary</h2>
+    <div class="results-stats-grid">
+      <div class="rs-item"><span class="rs-num" id="rsTotal">0</span>Total Questions</div>
+      <div class="rs-item"><span class="rs-num" id="rsAnswered">0</span>Answered</div>
+      <div class="rs-item"><span class="rs-num" style="color:var(--correct)" id="rsCorrect">0</span>Correct</div>
+      <div class="rs-item"><span class="rs-num" style="color:var(--wrong)" id="rsWrong">0</span>Incorrect</div>
+      <div class="rs-item"><span class="rs-num" id="rsUnanswered">0</span>Unanswered</div>
+    </div>
+    <div class="results-actions">
+      <button class="action" id="reviewBtn">🔍 Review Answers Below</button>
+      <button class="action reset-btn" id="resetFromResultsBtn">↻ Reset / Restart</button>
+    </div>
+  </div>
+
+  <div class="results-detail" id="reviewSection">
+    <h3>Detailed Results</h3>
+    <div class="filter-row">
+      <button class="active" data-filter="all">All (<span id="cntAll">0</span>)</button>
+      <button data-filter="correct">Correct (<span id="cntCorrect">0</span>)</button>
+      <button data-filter="wrong">Incorrect (<span id="cntWrong">0</span>)</button>
+      <button data-filter="unanswered">Unanswered (<span id="cntUnanswered">0</span>)</button>
+    </div>
+    <div id="resultRows"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <h3>Reset the exam?</h3>
+    <p>This will clear all your selected answers and submitted results, and start over from Question 1. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="cancelResetBtn">Cancel</button>
+      <button class="confirm-btn" id="confirmResetBtn">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="finishModal">
+  <div class="modal-box">
+    <h3>Finish the exam?</h3>
+    <p id="finishModalText">You're about to see your final summary. You can still come back and review individual questions afterward.</p>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="cancelFinishBtn">Keep Going</button>
+      <button class="confirm-btn" style="background:var(--correct)" id="confirmFinishBtn">Yes, Finish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+{"number":1,"question":"A client's admin has drafted the following org instruction: \"Always respond in formal English, use bullet points for all lists, and limit responses to 300 words unless asked for more.\" What is the most accurate assessment?","options":{"A":"Appropriate: it sets a consistent output standard across the org","B":"Appropriate for tone, but word limits belong in managed-settings.json","C":"Inappropriate: these are output preferences that will hamstring legitimate use cases; org instructions should set policy, not constrain how Claude responds","D":"Appropriate only if deployed via claudeMd rather than the admin console"},"correct":"C","reason":"Org-level controls should govern policy (data handling, tool access, compliance), not hardcode response style/format across every use case — that belongs to user/project-level preferences and varies by task."},
+{"number":2,"question":"Which of the following are part of a clean Claude Code engagement close? Select all that apply.","options":{"A":"A versioned plugin with pinned MCP server dependencies, ready for the client's CoE","B":"A signed SLA covering post-engagement support and model updates","C":"A Day 30 readout delivered with the executive sponsor present","D":"A designated champion who can maintain the CLAUDE.md and onboard future developers"},"multi":true,"correctMulti":["A","C","D"],"reason":"A clean close hands off a versioned, reusable plugin to the client's Center of Excellence, includes an executive-level Day 30 readout to demonstrate ROI, and leaves behind a designated internal champion. A support/model-update SLA is not a standard part of the engagement close."},
+{"number":3,"question":"A client asks: \"Can Claude Code automatically delete files without asking the developer?\" What is the correct answer?","options":{"A":"Yes — file operations are always automatically approved","B":"It depends on how delete operations are classified in the permissions model: allow, ask, or deny","C":"Only with explicit confirmation — all file operations require approval by default","D":"No — Claude Code can never delete files under any configuration"},"correct":"B","reason":"Claude Code's permission model classifies operations (including deletes) as allow, ask, or deny — the actual behavior depends entirely on how the operation is configured, not a fixed universal rule."},
+{"number":4,"question":"Which of the following belong in a project-level CLAUDE.md? Select all that apply.","options":{"A":"The team's preferred testing framework and naming conventions","B":"A developer's personal API key","C":"Architecture decisions and constraints specific to this codebase","D":"Context Claude would otherwise need to be re-explained every session"},"multi":true,"correctMulti":["A","C","D"],"reason":"CLAUDE.md should hold durable, shareable project context — conventions, architecture decisions, and recurring context — never secrets or personal credentials, which belong in a secrets manager or environment configuration."},
+{"number":5,"question":"Which of the following are valid uses of hooks in an enterprise Claude Code deployment? Select all that apply.","options":{"A":"Blocking edits to a protected directory before they execute","B":"Overriding Claude's model selection on a per-session basis","C":"Sending a notification when a Claude Code session starts","D":"Logging all tool calls to an external audit system"},"multi":true,"correctMulti":["A","C","D"],"reason":"Hooks intercept and act on events (tool calls, session lifecycle) — blocking risky edits, sending notifications, and audit logging are standard uses. Model selection is a configuration setting, not something hooks override."},
+{"number":6,"question":"A client is going live in two weeks. SSO is configured but SCIM provisioning is not ready. What is the right recommendation?","options":{"A":"Delay go-live until SCIM is fully configured — it is required for enterprise deployments","B":"Use manual provisioning — SCIM is only necessary at large scale","C":"Proceed with JIT provisioning now, with a clear plan to migrate to SCIM before full rollout","D":"Use IP allowlisting as a temporary substitute for user provisioning"},"correct":"C","reason":"JIT (Just-In-Time) provisioning creates user accounts automatically at first SSO login, letting the client go live on schedule, while SCIM lifecycle management is completed and migrated to before full rollout."},
+{"number":7,"question":"A client wants all engineers to have three approved internal MCP servers available from Day 1, without each developer configuring them manually. What is the correct architecture?","options":{"A":"Add the MCP servers to allowedMcpServers in managed-settings.json so all users can connect","B":"Add the MCP server configs to the shared .mcp.json file in the team's main repository","C":"Bundle the MCP server configs into a plugin, assign the engineering SCIM group to it via RBAC, and deploy org-wide","D":"Send each developer the MCP server configuration file and include setup steps in the onboarding doc"},"correct":"C","reason":"Bundling approved MCP configs into a plugin and assigning it to the engineering group via RBAC gives automatic, governed, org-wide rollout without manual per-developer setup — the correct enterprise-scale pattern."},
+{"number":8,"question":"A client's legal team requires Zero Data Retention (ZDR) for all Claude Code inference. Which deployment path supports this?","options":{"A":"Amazon Bedrock","B":"Google Vertex AI","C":"Claude for Enterprise direct","D":"All three cloud-native paths support ZDR"},"correct":"D","reason":"Amazon Bedrock, Google Vertex AI, and Claude for Enterprise direct can all be configured with Zero Data Retention agreements — it isn't exclusive to any single deployment path."},
+{"number":9,"question":"A client's security team wants near-real-time inspection of developer prompts and the ability to automatically delete conversations that contain sensitive financial data before they're stored. Which Compliance API use case does this map to?","options":{"A":"SIEM monitoring: ingest activity feed events into the client's existing SIEM","B":"DLP / CASB: near-real-time prompt and response inspection with deletion capability","C":"eDiscovery and legal hold: preserve conversation content for flagged users","D":"AI security posture management: validate org configuration settings"},"correct":"B","reason":"Near-real-time content inspection with the ability to delete sensitive conversations before storage is precisely the DLP/CASB use case of the Compliance API — SIEM monitoring only ingests events, it doesn't inspect/delete content."},
+{"number":10,"question":"A client team will use Claude Code for two distinct types of work: high-volume routine tasks (boilerplate generation, code formatting) and lower-volume complex architectural refactoring. What is the correct model configuration?","options":{"A":"Haiku for all tasks — minimises cost across the full deployment","B":"Opus for all tasks — ensures maximum capability for both task types","C":"Sonnet as default, with Opus available for complex architectural tasks","D":"Haiku for routine tasks, Sonnet for complex tasks, with Opus disabled"},"correct":"C","reason":"Sonnet as the default model balances cost and capability for routine high-volume work, while keeping Opus available for the lower-volume, higher-complexity architectural tasks that need maximum reasoning capability."},
+{"number":11,"question":"What is the primary architectural advantage of subagents over running multiple parallel Claude Code instances?","options":{"A":"Subagents use a lighter-weight model, reducing cost and latency","B":"Subagents share the orchestrator's full context, enabling better coordination","C":"Subagents provide context isolation — each sees only what it needs for its specific task","D":"Subagents can bypass the permission model for fully autonomous operation"},"correct":"C","reason":"The core architectural benefit of subagents is context isolation: each subagent operates on a scoped context relevant to its task rather than inheriting or polluting a shared full context window."},
+{"number":12,"question":"During Week 2 of the activation, a developer has been stuck on the same Claude Code task for 45 minutes with no visible progress. What is the right response?","options":{"A":"Intervene immediately — 45 minutes without progress signals a tool limitation","B":"Let them work through it — this is within the expected supervised-to-agentic progression","C":"Assess whether the task is within an appropriate scope for their current Claude Code skill level, then decide","D":"Escalate to the client's champion — this is a change management issue, not a technical one"},"correct":"C","reason":"The right response is diagnostic, not reflexive: check whether the task's scope matches the developer's current skill level with the tool before deciding whether to intervene, let it continue, or escalate."},
+{"number":13,"question":"What makes the baseline measurement window the most important data collection moment in the engagement?","options":{"A":"It determines which developers are included in the pilot cohort","B":"Without pre-pilot data, there is no denominator for the ROI calculation","C":"It establishes the success criteria that must be agreed before kickoff","D":"It identifies which use cases are structurally significant vs. incremental"},"correct":"B","reason":"ROI can only be calculated as a before/after comparison — without a captured pre-pilot baseline, there is no denominator against which pilot gains can be measured."},
+{"number":14,"question":"A developer on a managed enterprise machine reports that the Claude Code install command runs but hangs indefinitely with no error message. What is the most likely cause?","options":{"A":"The installed Node.js version is below the minimum requirement","B":"The developer's machine is running Windows without WSL enabled","C":"A network proxy is intercepting the outbound connection","D":"The Anthropic API endpoint is temporarily unavailable"},"correct":"C","reason":"A silent, indefinite hang (rather than an explicit error) during install on a managed enterprise machine is the classic symptom of a network proxy intercepting the outbound connection without returning a clear failure."},
+{"number":15,"question":"A client asks whether enabling the \"no training\" opt-out on their account means Anthropic stores nothing from their Claude Code sessions. What is the correct response?","options":{"A":"Yes — opting out of training means Anthropic retains no session data","B":"No — no-training, custom retention, and Zero Data Retention are three separate controls with different scopes","C":"Correct, but only for Claude for Enterprise direct deployments","D":"It depends on the deployment path — Bedrock and Vertex handle retention differently"},"correct":"B","reason":"Opting out of training only stops data from being used for model training — it does not by itself mean zero retention. No-training, custom data retention windows, and ZDR are distinct, separately configured controls."},
+{"number":16,"question":"What is the minimum required structure for a functional custom slash command in Claude Code?","options":{"A":"A Python script with a defined entry point and a manifest.json file","B":"A Markdown file with YAML frontmatter","C":"A TypeScript module exported from the .claude/commands directory","D":"A JSON configuration file referencing an existing shell script"},"correct":"B","reason":"A custom slash command in Claude Code only requires a Markdown file with YAML frontmatter placed in the commands directory — no compiled code, manifest, or separate script is needed."},
+{"number":17,"question":"A client's platform team asks: \"If we connect Claude Code to our internal Jira instance via MCP, does that give it access to all our project data?\" What is the most accurate response?","options":{"A":"Yes — MCP provides Claude Code with read access to all data in connected systems","B":"Yes, but access can be scoped by configuring permissions on the MCP server side","C":"No — MCP creates a controlled connection where Claude can only use explicitly defined tools and resources","D":"It depends on the MCP server implementation — some are read-only, some are read-write"},"correct":"C","reason":"MCP is a controlled integration protocol: Claude can only invoke the specific tools and resources the MCP server explicitly exposes, not blanket access to everything in the connected system."},
+{"number":18,"question":"A proposed use case produces real efficiency gains — faster boilerplate generation, fewer copy-paste errors — but the numbers do not hold up in a CIO readout. How should you handle this use case?","options":{"A":"Build the pilot around it — small wins build internal momentum","B":"Reject it outright — it does not meet the structural gain threshold","C":"Use it as a supporting example within a pilot anchored to a structurally significant use case","D":"Escalate to the Anthropic AE to assess whether the use case qualifies"},"correct":"C","reason":"Real but incremental efficiency gains are valuable supporting evidence, but an executive-level pilot needs to be anchored on a structurally significant use case, with smaller wins used as supporting examples rather than the centerpiece."},
+{"number":19,"question":"A client wants their data engineering team to access three approved internal database connectors, while keeping those connectors unavailable to all other developers. What is the correct approach?","options":{"A":"Add the connectors to allowedMcpServers in managed-settings.json for all users, then create a deny rule for non-engineering roles","B":"Bundle the connectors in a plugin, assign the data engineering group to that plugin via RBAC, and leave it out of the org-wide deployment","C":"Configure connector consent to require Owner approval for each data engineering team member individually","D":"Set allowManagedMcpServersOnly to true and list only the data engineering connectors"},"correct":"B","reason":"Scoping access to a specific team requires bundling the connectors in a plugin and assigning it via RBAC only to that group, rather than an org-wide allowlist that would then need to be walked back with deny rules."},
+{"number":20,"question":"A client has signed with Amazon Bedrock. Three weeks before kickoff, their security team asks whether Claude Code supports a feature that exists only on Enterprise direct. What is the correct response?","options":{"A":"Escalate to the Anthropic AE immediately to explore switching deployment paths","B":"Document the gap in a one-page gap memo and address it before kickoff — not after","C":"Reassure the client the feature is on the roadmap and proceed with kickoff","D":"Recommend a phased deployment starting on Bedrock with a migration plan for later"},"correct":"B","reason":"A known feature gap discovered before kickoff should be documented transparently and resolved before kickoff, not glossed over, deferred, or used to trigger an unplanned platform switch."},
+{"number":21,"question":"A client's finance team wants to allocate Claude Code spend by business unit. Which approach makes per-team chargeback operationally possible?","options":{"A":"Manually reviewing the admin console usage dashboard at month-end","B":"Deploying OTEL_RESOURCE_ATTRIBUTES labels per team via managed-settings.json and querying cost.usage by team label in the SIEM","C":"Using session headers in an LLM gateway to label and aggregate traffic by team","D":"Creating a separate Claude for Enterprise organisation per business unit"},"correct":"B","reason":"Tagging usage with OpenTelemetry resource attributes per team and querying cost/usage metrics by that label in the SIEM is the operational mechanism that makes systematic, scalable per-team chargeback possible."},
+{"number":22,"question":"When designing the pilot cohort, which factor most determines the quality of the data you will get from the pilot?","options":{"A":"The seniority of the developers selected","B":"The size of the cohort — larger pilots produce more statistically reliable data","C":"Who is in the pilot — cohort selection determines the data you get","D":"The complexity of the use case — harder problems produce more meaningful results"},"correct":"C","reason":"Cohort selection is the primary lever: who is included (their roles, work patterns, and use cases) shapes what data and conclusions the pilot can produce, more than raw size, seniority, or task difficulty alone."},
+{"number":23,"question":"During Week 4 readout prep, a client's admin flags that three developers account for 38% of the org's total Claude Code spend. The rest of the cohort's usage looks normal. What is the most likely explanation and the right response?","options":{"A":"The three developers have incorrect seat types: audit and correct their assignments","B":"The three developers are using Claude Code most effectively: position them as internal champions","C":"The three developers are likely running powerful models on all tasks regardless of complexity: coach them on matching model capability to task type","D":"Spend is unevenly distributed due to a misconfigured org-level spend limit: reset and redistribute"},"correct":"C","reason":"A concentrated spend spike among a few developers, with the rest of the cohort normal, is most often explained by those developers defaulting to a powerful model for every task — the fix is coaching on model-to-task matching, not seat or limit changes."},
+{"number":24,"question":"A new enterprise deployment requires all developers to authenticate via the client's SSO provider and prohibits self-installed MCP servers. Which managed-settings.json fields enforce these controls? Select all that apply.","options":{"A":"forceLoginMethod","B":"forceLoginOrgUUID","C":"allowedMcpServers","D":"allowManagedMcpServersOnly"},"multi":true,"correctMulti":["A","B","D"],"reason":"forceLoginMethod and forceLoginOrgUUID enforce SSO-only authentication tied to the org, and allowManagedMcpServersOnly prohibits any self-installed MCP servers. allowedMcpServers alone is an allowlist mechanism, not the control that blocks self-installed servers outright."},
+{"number":25,"question":"A developer has set a personal preference in their user-scope settings. The IT team has configured the same setting in managed-settings.json. Which value takes effect?","options":{"A":"The user scope — personal settings always override managed settings","B":"The most recently modified setting takes precedence","C":"Project scope — it sits between managed and user in the hierarchy","D":"The managed scope — it cannot be overridden by any user or project setting"},"correct":"D","reason":"Managed settings sit at the top of Claude Code's settings hierarchy and cannot be overridden by project or user-scope settings, regardless of recency."},
+{"number":26,"question":"A client's security team asks: \"Is it accurate to say Claude Code is sandboxed?\" What is the most defensible response?","options":{"A":"Yes — Claude Code runs in an isolated sandbox that prevents all unauthorised filesystem access by default","B":"No — Claude Code has full filesystem access like any terminal application","C":"Sandboxing is layered: isolation depends on configuration in settings.json and whether the deployment uses dev containers","D":"Yes, but only on macOS — Linux and Windows require additional configuration"},"correct":"C","reason":"Claude Code's isolation is not a single blanket guarantee — it is layered and depends on how settings.json is configured and whether the deployment runs inside dev containers, so the accurate answer is nuanced rather than an unqualified yes or no."},
+{"number":27,"question":"A client has an existing Microsoft Azure MACC (Microsoft Azure Consumption Commitment) they want to leverage for this Claude Code deployment. Which deployment path should you recommend?","options":{"A":"Claude for Enterprise direct — the most feature-complete option","B":"Amazon Bedrock — the most widely deployed enterprise path","C":"Google Vertex AI — best compliance and data residency controls","D":"Microsoft Foundry — routes through their existing Azure commitment"},"correct":"D","reason":"Microsoft Foundry is the deployment path that routes spend through an existing Azure Consumption Commitment, letting the client draw down their existing MACC rather than paying separately outside that commitment."},
+{"number":28,"question":"On Day 28 of an activation, you are deciding what to bundle into the client's plugin. Which of the following should NOT be included?","options":{"A":"The team's custom slash commands built during the engagement","B":"Approved MCP server configurations with pinned version numbers","C":"A developer's personal user-scope settings","D":"The project CLAUDE.md templates built during the engagement"},"correct":"C","reason":"A plugin should bundle reusable, team-level artifacts (slash commands, pinned MCP configs, CLAUDE.md templates) for the client's CoE — a developer's personal user-scope settings are individual preferences and don't belong in a shared plugin."},
+{"number":29,"question":"During an enterprise install clinic, a developer receives the error: \"self-signed certificate in chain.\" What does this indicate?","options":{"A":"The Claude Code installation package has a corrupted certificate","B":"The Anthropic API endpoint has a certificate misconfiguration","C":"The developer's machine certificate store needs to be updated","D":"The network proxy is performing TLS inspection — this is expected behaviour"},"correct":"D","reason":"A \"self-signed certificate in chain\" error on an enterprise machine almost always indicates the corporate network proxy is performing TLS inspection/interception, injecting its own certificate — not a package, endpoint, or local cert-store defect."},
+{"number":30,"question":"A developer requests access to a new MCP server mid-activation. Which steps are part of the correct governance process? Select all that apply.","options":{"A":"Route the request through the standing MCP review process established at kickoff","B":"Add the server to allowedMcpServers in managed-settings.json after approval","C":"Allow the developer to install it directly — user-installed servers are self-governing","D":"Verify the server against the org-deployed allowlist before enabling access"},"multi":true,"correctMulti":["A","B","D"],"reason":"Mid-activation MCP requests should go through the established review process, be verified against the org's allowlist, and only then be added to managed-settings.json after approval — never installed directly by the developer, which bypasses governance entirely."},
+{"number":31,"question":"In Claude Code's permission model, what is the correct evaluation order?","options":{"A":"Allow → Ask → Deny","B":"Ask → Allow → Deny","C":"Deny → Ask → Allow","D":"Allow → Deny → Ask"},"correct":"C","reason":"Claude Code evaluates permission rules in the order Deny → Ask → Allow, so an explicit deny always takes precedence, followed by ask rules, with allow evaluated last."},
+{"number":32,"question":"In a GitHub Actions workflow, how should the Claude Code API key be managed?","options":{"A":"Hard-coded in the workflow YAML file for reliability","B":"Stored in the repository's .env file and loaded at runtime","C":"Stored as a GitHub Actions secret and referenced via environment variable","D":"Passed as a command-line argument in each workflow step"},"correct":"C","reason":"API keys must be stored as GitHub Actions secrets and referenced via environment variables — never hard-coded, committed to a repository .env file, or passed as plaintext command-line arguments where they'd be exposed in logs."},
+{"number":33,"question":"Which element of a Skill definition determines whether Claude invokes it for a given request?","options":{"A":"The Skill's filename in the .claude/skills directory","B":"The list of allowed_tools defined in the Skill manifest","C":"The description field — it functions as the trigger","D":"The Skill's load order in the skills directory"},"correct":"C","reason":"Claude matches incoming requests against a Skill's description field to decide whether to invoke it — the description functions as the trigger, not the filename, tool list, or load order."},
+{"number":34,"question":"A client needs per-team cost chargeback across a 600-developer Claude Code deployment. Which infrastructure component makes this operationally possible?","options":{"A":"The Claude for Enterprise admin console's built-in usage dashboard","B":"An LLM gateway configured with session headers that label traffic by team","C":"A network proxy with TLS inspection and centralised logging","D":"The OpenTelemetry pipeline's per-user token metrics"},"correct":"B","reason":"At this scale, an LLM gateway configured to label traffic by team via session headers is what makes systematic per-team chargeback operationally possible — the admin console dashboard is manual/aggregate, and TLS inspection or per-user OTel metrics don't directly solve team-level cost attribution."}
+];
+
+let current = 0;
+const userAnswers = {};
+const submitted = {};
+
+function isMulti(q) { return !!q.multi; }
+function correctSet(q) { return isMulti(q) ? q.correctMulti : [q.correct]; }
+function isAnswerCorrect(q, chosen) {
+  if (!isMulti(q)) return chosen === q.correct;
+  if (!Array.isArray(chosen)) return false;
+  const cs = correctSet(q);
+  return chosen.length === cs.length && cs.every(l => chosen.includes(l));
+}
+function correctAnswerText(q) {
+  return correctSet(q).map(l => l + '. ' + q.options[l]).join('; ');
+}
+function chosenAnswerText(q, chosen) {
+  if (!chosen) return '';
+  if (isMulti(q)) return chosen.map(l => l + '. ' + q.options[l]).join('; ');
+  return chosen + '. ' + q.options[chosen];
+}
+
+function buildNav() {
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn';
+    b.textContent = q.number;
+    b.title = 'Question ' + q.number;
+    b.onclick = () => { current = i; render(); };
+    grid.appendChild(b);
+  });
+}
+
+function updateNav() {
+  const grid = document.getElementById('navGrid');
+  [...grid.children].forEach((b, i) => {
+    b.classList.remove('active','answered','correct-mark','wrong-mark');
+    if (i === current) b.classList.add('active');
+    if (submitted[i]) {
+      const ok = isAnswerCorrect(QUESTIONS[i], userAnswers[i]);
+      b.classList.add(ok ? 'correct-mark' : 'wrong-mark');
+    } else if (userAnswers[i]) {
+      b.classList.add('answered');
+    }
+  });
+}
+
+function updateProgress() {
+  const answeredN = Object.keys(submitted).length;
+  document.getElementById('progressFill').style.width = (answeredN / QUESTIONS.length * 100) + '%';
+  document.getElementById('answeredCount').textContent = answeredN;
+  let c = 0, w = 0;
+  Object.keys(submitted).forEach(i => {
+    if (isAnswerCorrect(QUESTIONS[i], userAnswers[i])) c++; else w++;
+  });
+  document.getElementById('correctCount').textContent = c;
+  document.getElementById('wrongCount').textContent = w;
+}
+
+function render() {
+  const q = QUESTIONS[current];
+  const multi = isMulti(q);
+  document.getElementById('qLabel').textContent = 'Question ' + q.number + ' of ' + QUESTIONS.length + (multi ? ' (select all that apply)' : '');
+  document.getElementById('qText').textContent = q.question;
+
+  const optsDiv = document.getElementById('options');
+  optsDiv.innerHTML = '';
+  const isSubmitted = !!submitted[current];
+  let chosen = userAnswers[current];
+  if (multi && !Array.isArray(chosen)) chosen = chosen ? [chosen] : [];
+
+  ['A','B','C','D'].forEach(letter => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    if (isSubmitted) div.classList.add('locked');
+    const isChosen = multi ? chosen.includes(letter) : chosen === letter;
+    if (isChosen && !isSubmitted) div.classList.add('selected');
+    if (isSubmitted) {
+      const isCorrectOpt = correctSet(q).includes(letter);
+      if (isCorrectOpt) div.classList.add('correct-answer');
+      else if (isChosen) div.classList.add('wrong-answer');
+    }
+    div.innerHTML = '<span class="letter">' + letter + '</span><span>' + q.options[letter] + '</span>';
+    if (!isSubmitted) {
+      div.onclick = () => {
+        if (multi) {
+          let arr = Array.isArray(userAnswers[current]) ? userAnswers[current].slice() : [];
+          if (arr.includes(letter)) arr = arr.filter(l => l !== letter);
+          else arr.push(letter);
+          userAnswers[current] = arr;
+        } else {
+          userAnswers[current] = letter;
+        }
+        render();
+      };
+    }
+    optsDiv.appendChild(div);
+  });
+
+  const fb = document.getElementById('feedback');
+  if (isSubmitted) {
+    const ok = isAnswerCorrect(q, chosen);
+    fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+    fb.innerHTML = '<div class="verdict">' + (ok ? '✅ Correct!' : '❌ Not quite') + '</div>' +
+      (ok ? '' : '<div>Your answer: <strong>' + (chosenAnswerText(q, chosen) || '(none)') + '</strong> · Correct answer: <strong>' + correctAnswerText(q) + '</strong></div>') +
+      '<div style="margin-top:6px;"><strong>Why:</strong> ' + q.reason + '</div>';
+  } else {
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+  }
+
+  const hasSelection = multi ? (Array.isArray(chosen) && chosen.length > 0) : !!chosen;
+  document.getElementById('submitBtn').disabled = isSubmitted || !hasSelection;
+  document.getElementById('submitBtn').style.display = isSubmitted ? 'none' : 'inline-block';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === QUESTIONS.length - 1;
+
+  updateNav();
+  updateProgress();
+}
+
+document.getElementById('submitBtn').onclick = () => {
+  const q = QUESTIONS[current];
+  const chosen = userAnswers[current];
+  const hasSelection = isMulti(q) ? (Array.isArray(chosen) && chosen.length > 0) : !!chosen;
+  if (!hasSelection) return;
+  submitted[current] = true;
+  render();
+};
+document.getElementById('prevBtn').onclick = () => { if (current > 0) { current--; render(); } };
+document.getElementById('nextBtn').onclick = () => { if (current < QUESTIONS.length - 1) { current++; render(); } };
+
+/* ---------- Reset ---------- */
+const resetModal = document.getElementById('resetModal');
+function openResetModal() { resetModal.classList.add('show'); }
+function closeResetModal() { resetModal.classList.remove('show'); }
+document.getElementById('resetBtn').onclick = openResetModal;
+document.getElementById('cancelResetBtn').onclick = closeResetModal;
+document.getElementById('confirmResetBtn').onclick = () => {
+  Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+  Object.keys(submitted).forEach(k => delete submitted[k]);
+  current = 0;
+  closeResetModal();
+  showQuizView();
+  render();
+};
+document.getElementById('resetFromResultsBtn').onclick = openResetModal;
+
+/* ---------- Finish / Summary ---------- */
+const finishModal = document.getElementById('finishModal');
+function openFinishModal() {
+  const answeredN = Object.keys(submitted).length;
+  const unansweredN = QUESTIONS.length - answeredN;
+  const notSubmittedButChosen = Object.keys(userAnswers).filter(k => !submitted[k]).length;
+  let msg = "You're about to see your final summary. You can still come back and review individual questions afterward.";
+  if (unansweredN > 0) {
+    msg = unansweredN + ' of ' + QUESTIONS.length + ' question(s) are still unanswered or not submitted' +
+      (notSubmittedButChosen ? ' (' + notSubmittedButChosen + ' selected but not submitted)' : '') +
+      '. Finishing now will count those as unanswered/incorrect. Continue?';
+  }
+  document.getElementById('finishModalText').textContent = msg;
+  finishModal.classList.add('show');
+}
+function closeFinishModal() { finishModal.classList.remove('show'); }
+document.getElementById('finishBtn').onclick = openFinishModal;
+document.getElementById('cancelFinishBtn').onclick = closeFinishModal;
+document.getElementById('confirmFinishBtn').onclick = () => {
+  closeFinishModal();
+  showResultsView();
+};
+
+function showQuizView() {
+  document.getElementById('resultsPage').classList.remove('show');
+  document.getElementById('progressWrap').style.display = '';
+  document.getElementById('navGrid').style.display = '';
+  document.getElementById('card').style.display = '';
+  document.getElementById('summaryBar').style.display = '';
+}
+
+function showResultsView() {
+  Object.keys(userAnswers).forEach(k => { if (!submitted[k]) submitted[k] = true; });
+  updateNav();
+  updateProgress();
+
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('navGrid').style.display = 'none';
+  document.getElementById('card').style.display = 'none';
+  document.getElementById('summaryBar').style.display = 'none';
+  document.getElementById('resultsPage').classList.add('show');
+
+  const total = QUESTIONS.length;
+  let correctN = 0, wrongN = 0;
+  const rows = QUESTIONS.map((q, i) => {
+    const chosen = userAnswers[i];
+    const isSubmitted = !!submitted[i];
+    let status = 'unanswered';
+    const hasSelection = isMulti(q) ? (Array.isArray(chosen) && chosen.length > 0) : !!chosen;
+    if (isSubmitted && hasSelection) {
+      status = isAnswerCorrect(q, chosen) ? 'correct' : 'wrong';
+      if (status === 'correct') correctN++; else wrongN++;
+    }
+    return { q, chosen, status };
+  });
+  const answeredN = correctN + wrongN;
+  const unansweredN = total - answeredN;
+  const pct = total ? Math.round((correctN / total) * 100) : 0;
+  const passThreshold = 70;
+  const passed = pct >= passThreshold;
+
+  document.getElementById('scorePctNum').textContent = pct + '%';
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct);
+  const statusEl = document.getElementById('statusLine');
+  statusEl.textContent = passed ? ('PASS — ' + correctN + ' / ' + total + ' correct') : ('NOT PASSING — ' + correctN + ' / ' + total + ' correct');
+  statusEl.className = 'status-line ' + (passed ? 'pass' : 'fail');
+
+  document.getElementById('rsTotal').textContent = total;
+  document.getElementById('rsAnswered').textContent = answeredN;
+  document.getElementById('rsCorrect').textContent = correctN;
+  document.getElementById('rsWrong').textContent = wrongN;
+  document.getElementById('rsUnanswered').textContent = unansweredN;
+
+  document.getElementById('cntAll').textContent = total;
+  document.getElementById('cntCorrect').textContent = correctN;
+  document.getElementById('cntWrong').textContent = wrongN;
+  document.getElementById('cntUnanswered').textContent = unansweredN;
+
+  window.__resultRows = rows;
+  window.__currentFilter = 'all';
+  renderResultRows('all');
+}
+
+function renderResultRows(filter) {
+  const rows = window.__resultRows || [];
+  const container = document.getElementById('resultRows');
+  container.innerHTML = '';
+  rows.filter(r => filter === 'all' ? true : r.status === filter).forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'result-row is-' + r.status;
+    const badgeText = r.status === 'correct' ? 'Correct' : r.status === 'wrong' ? 'Incorrect' : 'Unanswered';
+    let ansHtml = '';
+    if (r.status === 'unanswered') {
+      ansHtml = '<div class="rr-ans">Correct answer: <strong>' + correctAnswerText(r.q) + '</strong></div>';
+    } else {
+      ansHtml = '<div class="rr-ans">Your answer: <strong>' + chosenAnswerText(r.q, r.chosen) + '</strong></div>';
+      if (r.status === 'wrong') {
+        ansHtml += '<div class="rr-ans">Correct answer: <strong>' + correctAnswerText(r.q) + '</strong></div>';
+      }
+    }
+    div.innerHTML =
+      '<div class="rr-head"><span class="rr-num">Question ' + r.q.number + '</span><span class="rr-badge">' + badgeText + '</span></div>' +
+      '<div class="rr-q">' + r.q.question + '</div>' +
+      ansHtml +
+      '<div class="rr-reason"><strong>Why:</strong> ' + r.q.reason + '</div>';
+    container.appendChild(div);
+  });
+}
+
+document.querySelectorAll('.filter-row button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderResultRows(btn.getAttribute('data-filter'));
+  };
+});
+
+document.getElementById('reviewBtn').onclick = () => {
+  document.getElementById('reviewSection').scrollIntoView({ behavior: 'smooth' });
+};
+
+buildNav();
+render();
+</script>
+</body>
+</html>
